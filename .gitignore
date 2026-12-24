@@ -18,7 +18,6 @@ __pycache__/
 /resources/*
 !/resources/coding_guide.md
 !/resources/plotting_guide.md
-!/resources/writing_guide.md
 !/resources/project_structure.md
 !/resources/phrases_to_avoid.md
 !/resources/script/
