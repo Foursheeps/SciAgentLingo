@@ -1,0 +1,29 @@
+# Local profiles, backups and analysis outputs
+/.codex/
+.env
+.env.*
+.venv/
+.envs/
+.trash4me/
+.trush4me/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.Rhistory
+.RData
+.DS_Store
+*.zip
+
+# Track only the public guides and bundled scripts in resources/.
+/resources/*
+!/resources/coding_guide.md
+!/resources/plotting_guide.md
+!/resources/writing_guide.md
+!/resources/project_structure.md
+!/resources/phrases_to_avoid.md
+!/resources/script/
+/resources/script/*
+!/resources/script/*.R
+!/resources/script/*.py
+!/resources/script/*.sh
+!/resources/script/condarc
