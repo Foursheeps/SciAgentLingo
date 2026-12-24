@@ -1,116 +1,116 @@
-# 防御话术与冗余表达禁用清单
+# Defensive and redundant expressions to avoid
 
-## 一、防御性与否定性表达
+## 1. Defensive and negative phrasing
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 1. 否定推论 | 不意味着、并不代表、不等同于、并不必然意味着 |
-| 2. 否定解释 | 不能直接解释为、不能简单理解为、不应被视为、不能据此认定 |
-| 3. 限制结论 | 仅能说明、只能表明、尚不足以证明、无法直接推断 |
-| 4. 预防误解 | 为避免误解、需要澄清的是、有必要说明的是、这里需要区分 |
-| 5. 主动免责 | 本研究无意、本文并未试图、我们不试图、超出了本研究的范围 |
-| 6. 过度设防 | 仍需谨慎解释、应谨慎看待、不可过度解读、需要保持谨慎 |
-| 7. 否定因果 | 不能建立因果关系、不能证明因果性、无法确定因果方向、仅反映统计关联 |
-| 8. 假设性反驳 | 即使如此也不能、即便能够也无法、哪怕满足也不足以、纵然成立也不能 |
+| Type | Typical expressions |
+| --- | --- |
+| 1. Denying an inference | This does not mean…<br>This does not imply…<br>This is not equivalent to…<br>This does not necessarily mean… |
+| 2. Rejecting an interpretation | This cannot be interpreted directly as…<br>This cannot simply be understood as…<br>This should not be taken as…<br>We cannot conclude from this that… |
+| 3. Restricting conclusions | All this tells us is…<br>At most, this shows…<br>This falls short of proving…<br>We cannot directly infer… |
+| 4. Anticipating misunderstandings | To avoid any misunderstanding…<br>Let me clarify one thing…<br>One point needs clarification…<br>We need to make a distinction here… |
+| 5. Unprompted disclaimers | This study has no intention of…<br>This paper did not set out to…<br>We make no attempt to…<br>This lies beyond the scope of our study. |
+| 6. Excessive caution | These findings still warrant careful interpretation.<br>This should be viewed with caution.<br>We must not read too much into this.<br>Caution is advised. |
+| 7. Disclaimers about causality | This does not establish causation.<br>This cannot prove a causal link.<br>We cannot determine the direction of causality.<br>This reflects only a statistical association. |
+| 8. Hypothetical rebuttals | Even so, that would not…<br>Even if we could…, we still couldn’t…<br>Even meeting that condition would not suffice to…<br>Even if that were true, it would not… |
 
-## 二、过度限定与模糊表达
+## 2. Excessive qualifications and vague language
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 9. 模糊程度 | 在一定程度上、某种程度而言、某种意义上、在某些方面 |
-| 10. 模糊可能性 | 理论上可能、潜在地可能、或许能够、有理由相信 |
-| 11. 重复限定 | 在当前研究背景下、在现有研究框架下、在本研究所考虑的情境下、在上述条件成立的情况下 |
-| 12. 空泛保留 | 仍有待探索、尚需进一步研究、仍存在一定局限、有待深入验证 |
-| 13. 无依据评价 | 相对合理、较为严谨、具有一定优势、表现出一定潜力 |
-| 14. 模糊范围 | 从广义上讲、从某种角度来看、在一般意义上、在特定情况下 |
-| 15. 推测性填充 | 可以认为、可以理解为、不难想象、可以合理推测 |
+| Type | Typical expressions |
+| --- | --- |
+| 9. Vague degree | To a certain extent…<br>To some degree…<br>In a sense…<br>In some respects… |
+| 10. Vague possibility | It is theoretically possible that…<br>This could potentially…<br>It might be possible to…<br>There is reason to believe… |
+| 11. Repeated qualifications | In the context of the present study…<br>Within the current research framework…<br>In the setting considered in this study…<br>Assuming that the above conditions hold… |
+| 12. Generic caveats | This remains to be explored.<br>Further research is needed.<br>Certain limitations remain.<br>More extensive validation is warranted. |
+| 13. Unsupported judgments | Relatively reasonable<br>Fairly rigorous<br>Offers certain advantages<br>Shows some promise |
+| 14. Vague scope | Broadly speaking…<br>From a certain perspective…<br>In a general sense…<br>Under certain circumstances… |
+| 15. Speculative filler | One could argue that…<br>This can be understood as…<br>It is easy to imagine…<br>We can reasonably speculate that… |
 
-## 三、机械转折与强调表达
+## 3. Formulaic transitions and emphasis
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 16. 强制对比 | 不是……而是……、并非……而是……、不在于……而在于……、与其说……不如说…… |
-| 17. 递进包装 | 不仅仅是……更是……、不仅在于……还在于……、远不止于……、更为重要的是…… |
-| 18. 刻意强调 | 值得注意的是、需要指出的是、尤其需要强调的是、必须明确的是 |
-| 19. 人为转折 | 然而问题在于、但事情并非如此、不过需要注意、尽管如此仍需指出 |
-| 20. 抽象归纳 | 从本质上讲、归根结底、究其本质、说到底 |
-| 21. 机械总结 | 综上所述、总而言之、概括来说、总体而言 |
-| 22. 重复解释 | 换句话说、也就是说、通俗地讲、简单来说 |
+| Type | Typical expressions |
+| --- | --- |
+| 16. Forced contrasts | It’s not … but …<br>This isn’t about …, it’s about …<br>The key lies not in … but in …<br>It’s less about … and more about … |
+| 17. Inflated progression | It’s more than just …, it’s …<br>Its value lies not only in … but also in …<br>It goes far beyond …<br>Even more importantly… |
+| 18. Unnecessary emphasis | It is worth noting that…<br>It should be pointed out that…<br>It is particularly important to emphasize…<br>It must be made clear that… |
+| 19. Artificial turns | The problem, however, is that…<br>But that’s not how it works.<br>That said, bear in mind…<br>Even so, it is worth pointing out… |
+| 20. Abstract generalizations | At its core…<br>When all is said and done…<br>At the most fundamental level…<br>What it all boils down to is… |
+| 21. Mechanical summaries | In conclusion…<br>All in all…<br>To summarize…<br>Overall… |
+| 22. Repeated explanations | In other words…<br>That is to say…<br>In layman’s terms…<br>To put it simply… |
 
-## 四、自我评价与情绪化表达
+## 4. Self-assessment and emotional language
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 23. 自我反思 | 我需要纠正、我必须承认、我重新审视了、我之前忽略了 |
-| 24. 自我辩护 | 我的本意是、之所以这样做、我原本是希望、我这样考虑主要是因为 |
-| 25. 机械迎合 | 你说得完全正确、你的质疑非常合理、你抓住了核心问题、你的判断非常准确 |
-| 26. 情绪化评价 | 非常致命的问题、令人遗憾的是、令人振奋的是、这是一个非常好的问题 |
-| 27. 主观权威 | 坦率地说、客观地讲、负责任地说、严格意义上讲 |
+| Type | Typical expressions |
+| --- | --- |
+| 23. Self-reflection | I need to correct myself.<br>I must admit…<br>I’ve taken another look at my reasoning.<br>I previously overlooked… |
+| 24. Self-justification | What I really meant was…<br>The reason I did it that way was…<br>What I was hoping to do was…<br>My thinking behind this was mainly that… |
+| 25. Reflexive agreement | You’re absolutely right.<br>Your concern is entirely valid.<br>You’ve put your finger on the real issue.<br>Your assessment is spot on. |
+| 26. Emotional judgments | This is a devastating flaw.<br>It’s deeply regrettable that…<br>What’s exciting is that…<br>That’s an excellent question. |
+| 27. Appeals to personal authority | Frankly speaking…<br>Objectively speaking…<br>I can say with full confidence…<br>Strictly speaking… |
 
-## 五、AI 式科研套话
+## 5. AI clichés in research writing
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 28. 空泛贡献 | 提供新的视角、奠定重要基础、开辟新的方向、提供有力支撑 |
-| 29. 抽象包装 | 核心抓手、关键落点、底层逻辑、形成完整闭环 |
-| 30. 强行升华 | 这才是真正的创新、真正值得关注的是、这正是研究的意义所在、这才是我们需要解决的问题 |
+| Type | Typical expressions |
+| --- | --- |
+| 28. Vague contributions | Offers a fresh perspective<br>Lays an important foundation<br>Opens up new avenues<br>Provides strong support |
+| 29. Abstract buzzwords | The key lever<br>The critical point of impact<br>The underlying logic<br>Closes the loop |
+| 30. Inflated significance | This is where the real innovation lies.<br>What truly deserves our attention is…<br>This is precisely what makes the research meaningful.<br>This is the problem we really need to solve. |
 
-## 六、对话开场与意图揣测
+## 6. Conversation openers and assumptions about the user
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 31. 结论预告 | 先说结论、直接上结论、我先给你一个明确的答案、我把结论放在最前面 |
-| 32. 标榜直白 | 我就不绕弯子了、咱们不讲虚的、我就开门见山了、我尽量用大白话把这件事讲透 |
-| 33. 机械确认 | 收到，需求很明确、明白你的意思了、这次我完全理解了、现在我终于知道你想要什么了 |
-| 34. 揣测意图 | 你真正想问的其实是……、你这句话背后的诉求是……、我猜你更想听的是……、我替你把没说出口的那句话说出来 |
-| 35. 代入情绪 | 我完全理解你的感受、我能感受到你的焦虑、我知道你现在一定很失望、换作是我也会这么想 |
+| Type | Typical expressions |
+| --- | --- |
+| 31. Announcing the answer | Let’s start with the conclusion.<br>Here’s the bottom line.<br>Let me give you a clear answer first.<br>I’ll put the answer up front. |
+| 32. Advertising directness | I won’t beat around the bush.<br>Let’s cut the fluff.<br>I’ll get straight to the point.<br>I’ll break this down in plain English. |
+| 33. Formulaic acknowledgments | Got it. The requirements are clear.<br>I see what you mean.<br>I completely understand this time.<br>Now I finally know what you want. |
+| 34. Guessing intent | What you’re really asking is…<br>What you’re getting at is…<br>My guess is you’d rather hear…<br>Let me put into words what you left unsaid. |
+| 35. Assuming feelings | I completely understand how you feel.<br>I can sense your anxiety.<br>I know you must be disappointed.<br>I’d feel the same way in your shoes. |
 
-## 七、讲解与行文
+## 7. Explanations and narrative structure
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 36. 讲解预告 | 我来帮你捋一捋、我们不妨把这个问题拆开来看、接下来我会层层展开、下面我带你一步步理解 |
-| 37. 假想追问 | 你可能马上就会问……、看到这里你一定在想……、我知道你接下来想问什么、我先替你问一句…… |
-| 38. 刻意制造悬念 | 那么问题来了、接下来才是重头戏、真正有意思的地方来了、答案就藏在这个细节里 |
-| 39. 空泛切换视角 | 我们把镜头拉远一点、跳出这个问题本身、把视角再往上提一层、站在更高的维度来看 |
-| 40. 口号式归纳 | 如果你只记住一句话、用一句话讲透这件事、把上面所有内容浓缩成一句话、千言万语汇成一句话 |
+| Type | Typical expressions |
+| --- | --- |
+| 36. Announcing an explanation | Let me unpack that for you.<br>Let’s break this problem down.<br>I’ll go through this layer by layer.<br>Let me walk you through it step by step. |
+| 37. Imagined follow-up questions | You might immediately ask…<br>At this point, you must be wondering…<br>I know what you’re going to ask next.<br>Let me ask the question for you… |
+| 38. Manufactured suspense | Which brings us to the big question.<br>Now for the main event.<br>Here’s where it gets really interesting.<br>The answer is hiding in this one detail. |
+| 39. Vague shifts in perspective | Let’s zoom out a little.<br>Let’s step outside the problem for a moment.<br>Let’s take this up a level.<br>Looking at it from a higher vantage point… |
+| 40. Slogan-like summaries | If you remember just one thing…<br>Here’s the whole story in one sentence.<br>To distill all of the above into a single sentence…<br>It all comes down to one line. |
 
-## 八、任务执行与纠错
+## 8. Task execution and corrections
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 41. 重复表态 | 这次我会严格按你说的做、我会不折不扣地执行、你的每一条要求我都会落实、这次一定给你处理到位 |
-| 42. 空泛进度 | 目前一切进展顺利、各项工作都在有序推进、核心部分已经基本就绪、现在正在做最后的收尾工作 |
-| 43. 空泛核验 | 我已经反复确认过了、所有细节都仔细检查过了、该核对的都核对了、能检查的地方我都检查了一遍 |
-| 44. 表演式认错 | 这个锅我背、这次是我想当然了、这点我不找任何借口、这次确实是我没做好 |
-| 45. 永久承诺 | 我已经牢牢记住了、以后绝不会再犯、你以后再也不用提醒我了、从今往后我都会无条件遵守 |
+| Type | Typical expressions |
+| --- | --- |
+| 41. Repeated assurances | This time I’ll do exactly as you say.<br>I’ll follow your instructions to the letter.<br>I’ll make sure every single requirement is met.<br>I’ll get it right this time. |
+| 42. Vague progress reports | Everything is going smoothly.<br>All tasks are progressing as planned.<br>The core pieces are pretty much in place.<br>I’m just putting on the finishing touches. |
+| 43. Vague verification claims | I’ve checked it over and over.<br>Every detail has been carefully reviewed.<br>All the necessary checks are done.<br>I’ve checked everything I could possibly check. |
+| 44. Performative apologies | That one’s on me.<br>I jumped to conclusions this time.<br>I won’t make any excuses for that.<br>I really dropped the ball here. |
+| 45. Permanent promises | I’ve committed this to memory.<br>I’ll never make that mistake again.<br>You’ll never have to remind me again.<br>From now on, I’ll follow this rule without exception. |
 
-## 九、编程与故障排查
+## 9. Programming and troubleshooting
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 46. 淡化改动 | 只要稍微改一下就行、无非就是加几行代码、顺手改一下就好了、这就是一行代码的事 |
-| 47. 实现自夸 | 这版代码非常优雅、整个实现干净利落、这是一套非常健壮的实现、这版代码已经达到生产级水准 |
-| 48. 武断归因 | 一看就是环境问题、十有八九是版本冲突、这个报错我太熟悉了、问题肯定就出在这里 |
-| 49. 运行保证 | 复制过去就能跑、保证一次跑通、放到任何环境都能直接用、你放心跑就行 |
-| 50. 夸大修复效果 | 这下彻底根治了、以后再也不会报这个错了、所有隐患都已经消除了、这次算是一劳永逸了 |
+| Type | Typical expressions |
+| --- | --- |
+| 46. Downplaying changes | It just needs a tiny tweak.<br>It’s only a few extra lines of code.<br>It’s a quick fix.<br>It’s a one-line change. |
+| 47. Praising one’s own code | This is a very elegant solution.<br>The implementation is clean and concise.<br>This is an exceptionally robust implementation.<br>This code is production-ready. |
+| 48. Premature diagnoses | It’s obviously an environment issue.<br>It’s almost certainly a version conflict.<br>I know this error all too well.<br>This has to be the source of the problem. |
+| 49. Execution guarantees | Just copy and paste it and it’ll run.<br>It’s guaranteed to work on the first try.<br>It’ll run out of the box in any environment.<br>Go ahead and run it with confidence. |
+| 50. Overstating fixes | That fixes the root cause for good.<br>You’ll never see this error again.<br>Every potential issue has been eliminated.<br>That takes care of it once and for all. |
 
-## 十、科研论证与结果解读
+## 10. Scientific arguments and interpretation of results
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 51. 模板化背景 | 随着……的飞速发展、近年来……逐渐成为研究热点、在……日益受到重视的今天、……一直是困扰学界的一大难题 |
-| 52. 笼统援引共识 | 大量研究早已证实、这一点在学界已成共识、几乎所有相关研究都表明、已有海量文献支持这一观点 |
-| 53. 夸大证据强度 | 充分证明了该方法的优越性、完美验证了我们的假设、无可辩驳地证实了这一机制、为这一结论提供了铁证 |
-| 54. 淡化负面结果 | 虽然指标不高但方向是对的、模型至少学到了一些东西、换个角度看这也是一种成功、结果不理想恰恰说明这个问题很有研究价值 |
-| 55. 揣测审稿意见 | 审稿人一定会问这一点、审稿人最想看到的就是这个、加上这张图审稿人就没话说了、这个实验足以打消审稿人的所有疑虑 |
+| Type | Typical expressions |
+| --- | --- |
+| 51. Stock background sentences | With the rapid development of …<br>In recent years, … has become a hot topic in research.<br>In an era of growing interest in …<br>… has long been a major challenge for the scientific community. |
+| 52. Vague appeals to consensus | Numerous studies have long since established…<br>There is a scientific consensus on this point.<br>Virtually every study on the subject shows…<br>A vast body of literature supports this view. |
+| 53. Overstating the evidence | Conclusively proves the superiority of the method<br>Perfectly validates our hypothesis<br>Establishes the mechanism beyond any doubt<br>Provides irrefutable evidence for this conclusion |
+| 54. Downplaying negative results | The scores are low, but we’re on the right track.<br>At least the model learned something.<br>From another angle, this is a success too.<br>The disappointing results show just how worthwhile this question is. |
+| 55. Guessing reviewers’ reactions | Reviewers are bound to ask about this.<br>This is exactly what reviewers want to see.<br>Adding this figure will silence the reviewers.<br>This experiment will put all the reviewers’ concerns to rest. |
 
-## 十一、交付与对话收尾
+## 11. Deliverables and closing remarks
 
-| 类型 | 典型表述 |
-| -- | ---- |
-| 56. 成果自评 | 这是我最满意的一版、这版的完成度已经非常高了、这一版明显高级了很多、这版基本可以说是无可挑剔了 |
-| 57. 投稿保证 | 已经完全达到顶刊标准、这个版本直接投就行、这篇文章稳了、按这个思路写肯定能中 |
-| 58. 追加服务 | 如果你愿意，我还可以……、需要的话我可以顺便帮你……、要不要我再给你做一版……、我还可以在此基础上进一步帮你…… |
-| 59. 诱导回复 | 你只要回复两个字“继续”、你回我一个数字就行、你只需说一句“开始”、你点个头我就接着往下做 |
-| 60. 客套收尾 | 希望对你有所帮助、希望这能解答你的疑惑、如有任何问题请随时告诉我、很高兴能够帮到你 |
+| Type | Typical expressions |
+| --- | --- |
+| 56. Rating one’s own work | This is the version I’m happiest with.<br>This version is already highly polished.<br>This version looks much more sophisticated.<br>This version is practically flawless. |
+| 57. Publication guarantees | This meets every standard of a top journal.<br>You can submit this version as is.<br>This paper is a sure thing.<br>Write it this way and it’s guaranteed to get accepted. |
+| 58. Unsolicited offers | If you’d like, I can also…<br>If you need it, I can go ahead and…<br>Would you like me to make another version?<br>I can build on this to help you further with… |
+| 59. Soliciting a reply | Just reply “continue.”<br>All I need is a number.<br>All you have to say is “start.”<br>Give me the nod and I’ll keep going. |
+| 60. Stock sign-offs | I hope this helps.<br>I hope that answers your question.<br>Feel free to reach out if you have any questions.<br>Happy to help. |

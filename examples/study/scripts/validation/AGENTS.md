@@ -1,6 +1,6 @@
-# 示例子项目 · 独立验证
+# Example subproject · Independent validation
 
-- 使用开发阶段确定的阈值 0.50。患者分数大于或等于阈值时预测为阳性。
-- 主指标为准确率，分子是预测正确的患者数，分母是参与评价的患者总数。给出分子、分母和百分比。
-- 混淆矩阵按真实类别分行、预测类别分列，两轴均按 0、1 排序。
-- 独立验证队列只用于评价。模型、预处理参数和阈值在评价前固定。
+- Use the threshold of 0.50 set during development. Classify a patient as positive when the patient score is at least 0.50.
+- The primary metric is accuracy. Divide the number of correctly classified patients by the total number of patients evaluated. Report the numerator, denominator, and percentage.
+- Put true classes in the rows of the confusion matrix and predicted classes in the columns. Order both axes as 0, 1.
+- Use the independent validation cohort only for evaluation. Fix the model, preprocessing parameters, and threshold before evaluation.

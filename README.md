@@ -1,90 +1,93 @@
 # SciAgentLingo
 
-**SciAgentLingo 是一套建立在 AI Agent 之上的科研协作语言系统。** 你用自然语言描述研究问题，用简短的指令约定双方的角色、操作顺序和交付形式。
+**English** · [简体中文](README.zh-CN.md)
+
+**SciAgentLingo is a language for collaborating with AI agents on research.** Describe the research question in your own words. Add a few short commands to tell the agent who you are, what to do, and how to deliver the result.
 
 ```text
-PI RS WR MD ZP 汇总独立验证中各队列的患者数和准确率。
+PI RS WR MD ZP Report the patient count and accuracy for each independent validation cohort.
 ```
 
 | `PI` | `RS` | `WR MD` | `ZP` |
 | :--- | :--- | :--- | :--- |
-| 你是课题负责人，Agent 是研究人员 | 读取并汇报已保存的结果 | 写入 Markdown 文件 | 打包为 ZIP |
+| You lead the study. The agent is your researcher. | Read and report saved results | Write a Markdown file | Package it as a ZIP |
 
-只想在对话里看结果时，把开头的指令缩短为 `PI RS`，后面的研究问题保持不变。
+To see the results in chat, shorten the prefix to `PI RS` and keep the same question.
 
-[语言规则](#语言规则) · [试用示例](#试用示例) · [安装](#安装) · [指南与清单](#指南与清单) · [配套脚本](#配套脚本) · [MIT 许可](LICENSE)
+[How it works](#how-it-works) · [Try it](#try-it) · [Installation](#installation) · [Guides](#guides) · [Scripts](#scripts) · [MIT license](LICENSE)
 
-## 语言规则
+## How it works
 
-SciAgentLingo 用 [AGENTS.md](AGENTS.md) 定义词汇和组合规则。Agent 结合当前对话和项目约定理解指令，调用可用工具完成任务。本仓库提供面向 Codex 的配置和示例。
+[AGENTS.md](AGENTS.md) defines the vocabulary and how commands combine. The agent interprets each request in the context of the conversation and the project's conventions, then uses the tools available to it. This repository includes instructions and examples for Codex.
 
-### 角色决定双方的分工
+### Roles
 
-角色代号表示**你的身份**。同一段论文，作者可以请 Agent 评审，审稿人也可以让 Agent 模拟作者答辩。
+The role code identifies **your role**. For the same passage, an author can ask the agent to review the methods, and a reviewer can ask it to draft the authors' response.
 
-| 代号 | 你的身份 | Agent 身份 | 消息示例 |
+| Code | You | Agent | Example |
 | --- | --- | --- | --- |
-| `AU` | 论文作者 | 审稿人 | `AU 审查这段方法里的样本划分。` |
-| `RV` | 审稿人 | 论文作者 | `RV 为什么同一患者的样本必须分到同一折？` |
-| `PI` | 课题负责人 | 研究人员 | `PI RS 汇报每一折的患者数和阳性比例。` |
-| `AD` | 算法设计者 | 算法工程师 | `AD CK 核查代码中划分训练集和验证集的逻辑。` |
+| `AU` | Author | Reviewer | `AU Review the sample split in this methods section.` |
+| `RV` | Reviewer | Author | `RV Why must all samples from one patient stay in the same fold?` |
+| `PI` | Principal investigator | Researcher | `PI RS Report the patient count and positive class proportion in each fold.` |
+| `AD` | Algorithm designer | Algorithm engineer | `AD CK Check how the code splits training and validation data.` |
 
-角色只在当前消息生效。下一条消息可以换角色，也可以省略角色代号，沿用当前讨论对象继续普通对话。
+A role applies to one message. Switch roles in your next message or omit the role to continue the discussion in ordinary conversation.
 
-### 指令按顺序组合
+### Combining commands
 
-大写指令放在消息开头，用空格连接。Agent 从左到右处理指令，后一步默认使用前一步的结果。把自然语言说明放在末尾，可以指定对象、条件和文件名。
+Put uppercase commands at the start of a message, separated by spaces. The agent processes them from left to right. Each step takes the previous result as its input by default. Use the rest of the message to specify the target, constraints, or filename.
 
-| 消息 | 执行范围 |
+| Message | What the agent does |
 | --- | --- |
-| `AD CK` | 只读核查当前算法与代码，指出问题位置 |
-| `AD CK PL` | 核查后提出修改方案，等待确认 |
-| `AD DO 只修改划分函数，保持评价指标不变。` | 按已确认的方案修改指定函数 |
-| `AD PC CC` | 对照展示伪代码与实际核心代码 |
-| `AT RD coding_guide.md` | 以 `resources/` 为默认目录，读取代码指南 |
+| `AD CK` | Inspect the current algorithm and code, locate problems, and leave files unchanged |
+| `AD CK PL` | Review the implementation, propose a plan, and wait for approval |
+| `AD DO Change only the split function. Keep the metrics unchanged.` | Apply the approved plan to the specified function |
+| `AD PC CC` | Show pseudocode alongside the actual implementation |
+| `AT RD coding_guide.md` | Read the coding guide from `resources/` |
 
-单发 `MD` 会在对话中显示上一条答复的 Markdown 源文。`WR MD report.md` 会把当前内容写入文件，`WR MD ZP` 会在写入后继续打包。
+Send `MD` alone to see the preceding reply as Markdown source in chat. Use `WR MD report.md` to save the current content to a file, or `WR MD ZP` to save and package it.
 
-[指令表](AGENTS.md#7-快捷指令)收录了 4 个角色指令、13 个通用指令和 8 个文件指令，共 25 个。组合指令沿用每一步的授权范围。编写训练代码后，启动训练仍需明确授权。
+The [command reference](AGENTS.md#7-commands) covers 25 commands for roles (4), general tasks (13), and file operations (8). Each step keeps its own authorization requirements. Starting a training run requires explicit approval even after the agent has written the training code.
 
-## 试用示例
+## Try it
 
-准确率的分母取决于项目约定。这个例子用三条模拟记录，演示 Agent 如何结合项目定义和子项目阈值检查计算。用 Codex 打开仓库根目录，在新会话中发送以下内容，无需安装 Python 或 R。
+The study defines which observations count toward accuracy. This example uses three simulated observations to show how the agent applies the study rules and the validation threshold. Open the repository root in Codex and send the following message in a new session. No Python or R installation is required.
 
 ```text
-AD CK 读取 examples/study/AGENTS.md 和 examples/study/scripts/validation/AGENTS.md。
-患者 A 的真实标签为 1，两个样本的分数分别为 0.25 和 0.75。
-患者 B 的真实标签为 0，一个样本的分数为 0.25。
-请核查下面的计算是否符合独立验证约定，写出分子、分母和准确率。
+AD CK Read examples/study/AGENTS.md and examples/study/scripts/validation/AGENTS.md.
+Patient A has label 1 and two sample scores, 0.25 and 0.75.
+Patient B has label 0 and one sample score, 0.25.
+Check whether this calculation follows the independent validation rules.
+Give the numerator, denominator, and accuracy.
 accuracy = mean((sample_score >= 0.50) == label)
 ```
 
 <details>
-<summary>查看预期判断</summary>
+<summary>See the expected finding</summary>
 
-这行代码按样本计数，三条记录中有两条分类正确，得到 2/3。项目约定按患者评价，同一患者的样本先取平均值。
+The expression counts samples. Two of three classifications are correct, giving 2/3. The study evaluates patients, so the first step is to average each patient's sample scores.
 
-| 患者 | 平均分 | 预测类别 | 真实类别 |
+| Patient | Mean score | Predicted class | True class |
 | --- | ---: | ---: | ---: |
 | A | 0.50 | 1 | 1 |
 | B | 0.25 | 0 | 0 |
 
-阈值包含等号，患者 A 的 0.50 归为阳性。两名患者的预测都正确，患者级准确率为 **2/2（100%）**。
+A score equal to the threshold counts as positive, so patient A is positive. Both predictions are correct. Patient-level accuracy is **2/2 (100%)**.
 
 </details>
 
-## 安装
+## Installation
 
-下载并解压项目，将根目录的 [AGENTS.md](AGENTS.md) 和整个 [resources/](resources/) 一起放到下列位置之一。
+English is the default. Place [AGENTS.md](AGENTS.md) and the entire [resources/](resources/) directory together at one of the locations below. For Simplified Chinese, follow the [Chinese installation instructions](README.zh-CN.md#安装). Both editions use the same scripts.
 
-| 使用范围 | 放置位置 | 项目特有规则 |
+| Scope | Destination | Project-specific rules |
 | --- | --- | --- |
-| 单个项目 | 目标项目根目录 | 合并到根目录的 `AGENTS.md`，子目录只补充局部约定 |
-| 全部项目 | Codex 主目录，默认为 `~/.codex/`，设置了 `CODEX_HOME` 时使用该目录 | 在各项目根目录单独维护 `AGENTS.md` |
+| One project | Project root | Merge rules into the root `AGENTS.md`. Keep subdirectory rules local to their tasks. |
+| All projects | Codex home, normally `~/.codex/` or the directory set by `CODEX_HOME` | Maintain a separate `AGENTS.md` in each project root. |
 
-手动安装时，把本仓库的 [LICENSE](LICENSE) 一并复制到目标目录的 `resources/` 下，保留目标项目原有的许可证。已有同名文件时，先比较内容，保留自己的项目参数和授权范围。
+For a manual installation, copy this repository's [LICENSE](LICENSE) into the destination's `resources/` directory and keep the project's own license in place. If any names already exist, compare the files before merging and preserve your project settings and authorization limits.
 
-下面的 Bash 命令适用于首次全局安装，在本仓库根目录运行。目标位置已有配置时，命令会停止复制。
+For a first global installation, run this Bash block from the repository root. It stops before copying if it finds an existing configuration.
 
 ```bash
 (
@@ -92,7 +95,7 @@ accuracy = mean((sample_score >= 0.50) == label)
   dest="${CODEX_HOME:-$HOME/.codex}"
   for item in AGENTS.md AGENTS.override.md resources; do
     if [ -e "$dest/$item" ] || [ -L "$dest/$item" ]; then
-      printf '已有配置，请手动合并 %s\n' "$dest/$item" >&2
+      printf 'Existing configuration at %s. Merge manually.\n' "$dest/$item" >&2
       exit 1
     fi
   done
@@ -103,39 +106,39 @@ accuracy = mean((sample_score >= 0.50) == label)
 )
 ```
 
-复制后，在研究项目目录开启新会话。输入 `AT LS` 即可列出 `resources/` 下的文件。`AT` 只在当前消息中指定资源目录。全局配置备份需单独启用并指定目标目录。
+Start a new session in your research project. Send `AT LS` to list the contents of `resources/`. The `AT` command selects this directory for the current message only. Backups of the global configuration require a separate opt-in and a destination.
 
-### 项目与子项目
+### Projects and subprojects
 
-示例中的[项目约定](examples/study/AGENTS.md)定义患者、样本和评分方式，[子项目约定](examples/study/scripts/validation/AGENTS.md)只补充独立验证的阈值和评价指标。可按这个分工替换成自己的研究设计。
+The [study instructions](examples/study/AGENTS.md) define patients, samples, and scores. The [validation instructions](examples/study/scripts/validation/AGENTS.md) add the threshold and metrics. Adapt each file to the corresponding part of your study.
 
-Codex 启动时先读取全局指令，再从项目根目录逐层读取到工作目录。同一目录中的 `AGENTS.override.md` 优先，更靠近工作目录的指令可覆盖上层规则。本项目把“以全局为准”作为维护约定，遇到冲突时在子目录消除重复或冲突的规定。详见 [OpenAI 的 AGENTS.md 加载说明](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
+Codex reads global instructions first, then project instructions from the project root down to the working directory. Within a directory, `AGENTS.override.md` takes priority. Instructions closer to the working directory can override earlier rules. SciAgentLingo keeps shared rules in one place by resolving conflicting or duplicate rules in subdirectories. See [OpenAI's guide to loading AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
-## 指南与清单
+## Guides
 
-Agent 根据任务读取相应文档。编写绘图代码时，同时读取代码指南和绘图指南。
+The agent reads the guides relevant to the task. Writing plotting code, for example, calls for both the coding and plotting guides.
 
-| 文件 | 内容 |
+| Document | Coverage |
 | --- | --- |
-| [科研代码指南](resources/coding_guide.md) | 代码复用、冗余控制、Python、R、Shell、Notebook 和结果展示 |
-| [科研绘图指南](resources/plotting_guide.md) | 图型选择、数据面板、方法图、组图与导出 |
-| [科研项目目录规范](resources/project_structure.md) | 数据、源码、第三方复现材料与编号实验目录 |
-| [防御话术与冗余表达禁用清单](resources/phrases_to_avoid.md) | 11 组、60 类、240 种典型表述 |
+| [Research coding guide](resources/coding_guide.md) | Code reuse, redundancy, Python, R, Shell, notebooks, and reporting results |
+| [Scientific plotting guide](resources/plotting_guide.md) | Chart selection, data panels, method diagrams, figure assembly, and export |
+| [Research project structure](resources/project_structure.md) | Data, source code, third-party materials, and numbered experiment runs |
+| [Phrases to avoid](resources/phrases_to_avoid.md) | 240 examples in 60 categories across 11 groups |
 
-## 配套脚本
+## Scripts
 
-使用角色和组合指令无需安装额外软件包。调用脚本时，按任务在目标项目的运行环境中准备依赖。
+The language itself requires no additional packages. Install dependencies in the target project's environment when you need a script.
 
-| 文件 | 用途 | 依赖 |
+| File | Purpose | Dependencies |
 | --- | --- | --- |
-| [execute_notebook.py](resources/script/execute_notebook.py) | 用新 Jupyter 内核执行 Notebook，逐个单元原位保存。`--cells` 从 0 编号 | Python、`nbclient`、`nbformat` 和目标内核 |
-| [run_r_notebook.R](resources/script/run_r_notebook.R) | 在新 R 会话中执行 Notebook，默认在结束时原位保存。`--first-cell` 从 1 编号 | R、`jsonlite`，嵌入 PNG 时用 `base64enc` |
-| [r_figure_components.R](resources/script/r_figure_components.R) | 用 `source()` 载入，导出整图或拆分面板、图例和色条 | R、`ggplot2`、`ragg`，拆分时用 `cowplot`、`gtable` |
-| [ppt_figure_assembly.py](resources/script/ppt_figure_assembly.py) | 导入函数，排布 PNG 面板、可编辑图注和幻灯片备注 | Python、`python-pptx`、`Pillow` |
-| [run_direct.sh](resources/script/run_direct.sh) | 在子进程中清除代理变量。`--dns` 临时指定解析器，`--tuna` 选择清华镜像并使用配套 [condarc](resources/script/condarc) | Bash，`--dns` 还需 Linux 和 `bwrap` |
+| [execute_notebook.py](resources/script/execute_notebook.py) | Start a fresh Jupyter kernel and save each executed cell in place. `--cells` counts from 0. | Python, `nbclient`, `nbformat`, and the target kernel |
+| [run_r_notebook.R](resources/script/run_r_notebook.R) | Run a notebook in a fresh R session and save in place at the end by default. `--first-cell` counts from 1. | R, `jsonlite`, and `base64enc` for embedded PNGs |
+| [r_figure_components.R](resources/script/r_figure_components.R) | Load with `source()` to export figures or separate panels, legends, and color bars. | R, `ggplot2`, `ragg`, plus `cowplot` and `gtable` for splitting components |
+| [ppt_figure_assembly.py](resources/script/ppt_figure_assembly.py) | Import functions to position PNG panels, editable captions, and speaker notes. | Python, `python-pptx`, and `Pillow` |
+| [run_direct.sh](resources/script/run_direct.sh) | Clear proxy variables for the child process. `--dns` temporarily selects a resolver. `--tuna` selects the Tsinghua mirror and bundled [condarc](resources/script/condarc). | Bash, plus Linux and `bwrap` for `--dns` |
 
-两个 Notebook 脚本的单元编号都包含 Markdown 单元，指定部分单元时要包含其依赖。脚本会执行文件中的代码并写回源文件，请选用可信的 Notebook。命令行脚本的参数可通过 `--help` 查看。
+Both notebook runners count Markdown cells when indexing. Include prerequisite cells when running a subset. They execute code and write back to the source file, so use trusted notebooks. Command-line scripts document their options in `--help`.
 
-## 开源许可
+## License
 
-本项目的原创提示词、指南、示例和脚本采用 [MIT 许可证](LICENSE)。允许使用、修改、再分发和商用。复制全部或实质性部分时，须保留版权声明和许可声明。第三方资料和依赖遵循各自的许可条款。
+The project's original instructions, guides, examples, and scripts are available under the [MIT License](LICENSE). You may use, modify, redistribute, and commercialize them. Retain the copyright and permission notices in all copies or substantial portions. Third-party materials and dependencies retain their own licenses.

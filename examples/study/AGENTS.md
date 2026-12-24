@@ -1,12 +1,12 @@
-# 示例项目 · 患者级二分类
+# Example study · Patient-level binary classification
 
-## 研究对象
+## Study population
 
-- 目标是根据同一名患者的多份样本预测其二分类结局。每名患者在评价中占一票。
-- 每行表示一份样本。`sample_id` 唯一，`patient_id` 标识患者，`label` 是患者结局，取 0 或 1。`sample_score` 是该样本预测为阳性的概率。
-- 按 `patient_id` 划分队列，同一患者的所有样本保留在同一队列。遇到同一患者的结局不一致时，列出冲突记录，暂停计算受影响的指标。
+- Predict a binary outcome for each patient from multiple samples. Give each patient equal weight in the evaluation.
+- Each row represents one sample. `sample_id` is unique, `patient_id` identifies the patient, and `label` is the patient's outcome (0 or 1). `sample_score` is the predicted probability of a positive outcome for that sample.
+- Split cohorts by `patient_id`. Keep all samples from a patient in the same cohort. If a patient has conflicting labels, list the affected records and pause calculation of the affected metrics.
 
-## 评分与报告
+## Scoring and reporting
 
-- 每名患者的分数取其全部样本概率的算术平均值。每份样本权重相同。
-- 先汇总概率，再按各评价任务约定的阈值分类。报告样本数、患者数和各结局的患者数。
+- Use the arithmetic mean of a patient's sample probabilities as the patient score. Weight each sample equally within that patient.
+- Aggregate probabilities before applying the threshold specified for the evaluation. Report sample count, patient count, and the number of patients in each outcome class.

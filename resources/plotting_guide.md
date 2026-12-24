@@ -1,367 +1,367 @@
-# 科研绘图指南
+# Scientific plotting guide
 
-适用于方法总览图（Overview）、科研分析图、显微图和空间组学图、Notebook 图形展示、独立图件导出、论文组图和可编辑图版。
+This guide covers methods overviews, analytical plots, microscopy and spatial omics figures, plots in notebooks, stand-alone exports, multipanel figures for manuscripts, and editable figure layouts.
 
-2026-12-24 版
+2026-12-24 edition
 
-## 0. 使用范围与执行原则
+## 0. Scope and guiding principles
 
-**每幅图回答一个具体的科学问题。先明确比较对象、观测单位和统计量，再选择图形、尺度和面板顺序。**
+**Each figure should answer one specific scientific question. Identify the objects of comparison, the unit of observation, and the statistic before choosing the plot type, scale, and panel order.**
 
-**论文图的数据面板用 Python 或 R 绘制，方法示意用 draw.io 原生对象编排，整图在 draw.io 中组装，保留可编辑源文件并导出 PDF。**
+**For manuscript figures, use Python or R to plot the data and native draw.io objects to illustrate the methods. Assemble the complete figure in draw.io, keep the editable source file, and export a PDF.**
 
-设计时用一句话概括读图任务，例如“比较同一患者在两种方法下的误差，判断改善是否由少数患者驱动”。这句话用于选择内容与布局，默认不印在图中。探索性绘图可以保留开放的比较方向。
+Describe the reader’s task in one sentence, such as “Compare the errors of two methods for each patient to see whether a few patients account for most of the improvement.” Use this sentence to select content and plan the layout. By default, leave it out of the figure. Exploratory plots can leave the direction of a comparison open.
 
-- 绘图所用的数据、分组、统计定义和实际运行结果应可追溯。
-- **期刊图版风格**　让数据和实测图像占据主要版面。用留白、对齐和面板比例突出主要比较，省去装饰、重复文字和可移至图外的统计标注。图内保留识别对象、读数和定位所需的信息。图例解释颜色与符号，图注和正文承载统计细节。
-- **字体与文字颜色**　所有图内文字统一使用 Times New Roman，颜色统一为纯黑色（`#000000`），包括图题、面板编号、坐标轴标题与刻度、图例、色条标签、比例尺文字和统计标注。
-- **辅助线条**　坐标轴、刻度线和必要的参考线使用纯黑色（`#000000`）。面板间用留白和对齐区分层次，省去装饰性横线、竖线和边框。表示数据的线条按数据含义配色。
-- **图像标记**　定位框、邻域圆和图像上的比例尺应与局部背景形成鲜明对比。深色组织图上使用白色等亮色，保持线条清晰，避免遮挡关键细胞。
-- 图件尺寸、数据配色、分辨率、面板拆分和视觉检查按用户要求与项目约定执行。投稿图按目标期刊当前要求确定版宽和文件规格。已发表图、软件主题和社区模板可供参考。
+- Make the data, groups, statistical definitions, and actual results of each run traceable.
+- **Journal figures.** Give most of the space to data and acquired images. Use white space, alignment, and panel proportions to draw attention to the main comparison. Omit decoration, redundant text, and statistical annotations that can appear elsewhere. Keep the information readers need to identify objects, read values, and locate features. Use legends to explain colors and symbols and the caption and main text to report statistical details.
+- **Typeface and text color.** Use Times New Roman in pure black (`#000000`) for all figure text, including titles, panel labels, axis titles and tick labels, legends, colorbar labels, scale bar text, and statistical annotations.
+- **Axes and reference lines.** Use pure black (`#000000`) for axes, tick marks, and necessary reference lines. Use spacing and alignment to group panels. Omit decorative horizontal and vertical lines and borders. Color lines that represent data according to their meaning.
+- **Image annotations.** Region boxes, neighborhood circles, and scale bars should contrast strongly with the local background. On dark tissue images, use white or another light color. Keep lines crisp and key cells visible.
+- Follow the user’s requirements and project conventions for figure size, data colors, resolution, panel separation, and visual inspection. For submission, use the target journal’s current specifications for figure width and file formats. Published figures, software themes, and community templates can serve as references.
 
-| 任务 | 查阅章节 |
+| Task | Sections |
 |---|---|
-| 确定比较、视觉重点与统计标注 | 第 1 节 |
-| 确定 Figure 1 的构图，设计或绘制方法总览图（Overview） | 第 5.4 节、第 8.1 节、第 8.11 节 |
-| 绘制 UMAP 组图 | 第 1.1 节 |
-| 在 Notebook 中展示图形、重绘已有结果 | 第 2 节 |
-| 独立导出、检查实际印刷尺寸 | 第 3 节 |
-| 用 draw.io 组图、导出整图 PDF，或按指定要求组装 PowerPoint | 第 4 节 |
-| 设计论文多面板图、精修已有图 | 第 5 节 |
-| 显微图、空间组学图、局部放大与定量 | 第 6 节 |
-| 按图型选择 Python 或 R 包与函数 | 第 7 节 |
-| 选用可直接填写的绘图提示词 | 第 8 节 |
+| Define the comparison, visual focus, and statistical annotations | Section 1 |
+| Plan Figure 1 or design and draw a methods overview | Sections 5.4, 8.1, and 8.11 |
+| Create a multipanel UMAP figure | Section 1.1 |
+| Display plots in a notebook or replot existing results | Section 2 |
+| Export stand-alone figures and check the final print size | Section 3 |
+| Assemble a figure in draw.io and export a full PDF, or use PowerPoint on request | Section 4 |
+| Design a multipanel manuscript figure or refine an existing figure | Section 5 |
+| Prepare microscopy or spatial omics figures, magnified views, and local measurements | Section 6 |
+| Choose Python or R packages and functions by plot type | Section 7 |
+| Select a plotting prompt to fill in | Section 8 |
 
-## 1. 图形设计与比较
+## 1. Figure design and comparisons
 
-- 图内文字默认使用英文。坐标轴标明变量、单位和必要的变换。可比较图件保持坐标系、尺度、颜色映射、单位和统计定义一致。
-- 同一对象在全文各图中沿用相同的名称、顺序和颜色。使用颜色区分类别时，辅以点型、线型或直接标注。
-- 展示分布或重复测量时，尽量保留观测单位与配对关系，让读者看清数据量和变异。显微图等实物图像的比例尺须与图像对应。
-- 优先使用成熟分析软件包的原生绘图功能。AnnData 可视化优先使用 Scanpy，标准模型评估图优先使用 scikit-learn 的展示接口，生物信息学图件优先使用成熟的 R 软件包。
-- 按比较目的安排图形。例如，在同一坐标轴上叠加两条 PR 曲线可比较两个模型。ROC 曲线、PR 曲线、混淆矩阵和 UMAP 默认分开展示，需要统一比较时再组合排版。避免用 `plt.subplots(...)` 将无关图形拼在一起。
+- Use English for figure text by default. Label axes with variables, units, and any relevant transformations. Keep coordinate systems, scales, color mappings, units, and statistical definitions consistent across comparable figures.
+- Use the same name, order, and color for each entity throughout the manuscript. Supplement categorical colors with marker shapes, line styles, or direct labels.
+- When showing distributions or repeated measurements, preserve individual observations and pairings wherever possible so readers can assess sample size and variability. Scale bars must match the images they accompany, including micrographs.
+- Prefer the native plotting functions of established analysis packages. Use Scanpy for AnnData visualization, scikit-learn’s display interfaces for standard model evaluation plots, and established R packages for bioinformatics figures.
+- Let the comparison determine the layout. For example, overlay two precision–recall (PR) curves on the same axes to compare two models. By default, display ROC curves, PR curves, confusion matrices, and UMAPs separately. Combine them when the comparison calls for a shared layout. Avoid using `plt.subplots(...)` to group unrelated plots.
 
-### 1.1 UMAP 组图的默认风格
+### 1.1 Default style for multipanel UMAP figures
 
-未指定其他样式时，UMAP 组图采用以下设置。根据比较对象确定行列数，单幅 UMAP 无需套用矩阵布局。
+Use the following settings unless the user specifies a different style. Choose the number of rows and columns to suit the comparison. A single UMAP does not require a grid.
 
-- **布局**　按列排列方法、表征或实验条件，按行排列标注方式。对照真实类别与预测结果时，上排为 `Ground truth`，下排为 `Predictions` 或具体判定方法。列标题在顶部水平居中加粗，行标题在左侧竖排居中。特征维数等必要信息用小一号字放在列标题下方。
-- **面板与坐标轴**　面板等大、间距一致，留出适当空白，去掉外边框、网格和刻度。每行仅在最左侧面板的左下角绘制简短的箭头坐标轴，标明 `UMAP 1` 和 `UMAP 2`。
-- **坐标复用**　同一表征的不同标注共用一套 UMAP 坐标，按原始 ID 对齐，保持点位、纵横比和显示范围一致。不同表征分别降维。若按共同 ID 旋转、平移以统一朝向，保留原坐标并说明变换。
-- **配色与点型**　采用低饱和度配色。对应类别使用同一色系，结合深浅和点型区分来源。先画浅色背景点，再画需要突出的细胞。根据点密度调整大小和透明度，减少遮挡。
-- **标注与图例**　在簇内有代表性的位置直接标注类别名称，使用粗体字和白色描边。标签拥挤时优先保留参照行的标注。分组计数通常写入图注。整图共用底部居中、无边框的图例，按类别配对排列。
-- **预览与导出**　预览使用白色背景。要求独立导出整图时，默认提供 600 dpi 透明背景 PNG 和白底预览图。
+- **Layout.** Use columns for methods, representations, or experimental conditions and rows for annotation schemes. When comparing true and predicted classes, label the top row `Ground truth` and the bottom row `Predictions` or the name of the classification method. Center bold horizontal headings above columns. Center vertical row headings on the left. Put essential details, such as feature dimensionality, below each column heading in a slightly smaller font.
+- **Panels and axes.** Use equal panel sizes, consistent gaps, and adequate white space. Remove outer borders, grids, and ticks. In each row, draw short arrow axes only in the lower left corner of the leftmost panel. Label them `UMAP 1` and `UMAP 2`.
+- **Coordinate reuse.** For different annotations of the same representation, reuse one set of UMAP coordinates. Align observations by their original IDs and keep point positions, aspect ratios, and display limits fixed. Embed different representations separately. If you use shared IDs to align orientations by rotation or translation, retain the original coordinates and describe the transformation.
+- **Colors and markers.** Use a muted palette. Give corresponding classes the same hue and distinguish sources by shade and marker shape. Draw light background points first and highlighted cells last. Adjust marker size and opacity to local point density to reduce overlap.
+- **Labels and legends.** Place class names at representative positions within clusters. Use bold text with a white outline. If labels crowd together, prioritize the reference row. Report group counts in the caption in most cases. Center one shared, borderless legend below the figure and pair entries by class.
+- **Preview and export.** Preview on a white background. When the user requests a stand-alone export of the complete figure, provide a transparent 600 dpi PNG and a white-background preview by default.
 
-**MCC 与 MIC 配色示例**　同一器官的 MCC 用浅色三角形，MIC 用深色圆点。Non-MIC 用中性灰色圆点（`#989FAB`），同时命中多个器官的细胞用紫色叉形标记（`#852A96`）。
+**Example palette for MCC and MIC.** For each organ, use light triangles for MCC and dark circles for MIC. Use neutral gray circles (`#989FAB`) for Non-MIC and purple crosses (`#852A96`) for cells that match multiple organs.
 
-| 器官 | MCC | MIC |
+| Organ | MCC | MIC |
 |---|---|---|
 | A | `#EDB37F` | `#B84E0C` |
 | B | `#94C7E9` | `#1765A4` |
 | C | `#89D2B2` | `#117C59` |
 
-### 1.2 颜色、文字与视觉层次
+### 1.2 Color, typography, and visual hierarchy
 
-- **突出主要比较。** 同一面板先区分主要结果、对照和背景。重点组用强调色或实心点，对照可用空心点或不同线型。只给有科学含义的差异分配颜色。单组图通常用一种主色就够了。
-- **按变量选色。** 无序类别用离散色板，强度和比例用亮度有序的连续色板，正负变化用以零或指定基准为中心的发散色板。缺失值、零值和未测量区域分别编码。对数、分位数截断、行标准化等处理写在轴或色条旁。
-- **减少装饰。** 统计图默认白底，保留读数、比较和定位所需的标记。去掉阴影、立体效果、装饰色块、重复标题和无信息的网格。密集点优先用更小的点、透明度、密度或局部放大，保留稀有类别和离群点的可见性。
-- **文字分层。** 面板编号与简短列标题可用粗体，轴标题、数值、图例和注释用常规字重。用位置、字号和字重区分信息层次。曲线很少时可在末端直接标注。标签拥挤时先调整位置、换行、扩大面板或精简重复文字，再考虑缩小字号。
-- **精确标注。** 数字按测量精度保留小数，同一指标统一单位和有效位数。规范使用 `−`、`×`、`±`、`µm`、`log₂`、`10⁻⁴` 和上下标。保留基因、蛋白及细胞类型的原始大小写和符号。
+- **Emphasize the main comparison.** Within a panel, first distinguish the primary results, controls, and background. Use an accent color or filled markers for the group of interest and open markers or a different line style for controls. Reserve color differences for scientifically meaningful distinctions. A single main color usually suffices for a single group.
+- **Match colors to the variable.** Use a discrete palette for unordered categories, a continuous palette with ordered lightness for intensities and proportions, and a diverging palette centered on zero or a specified reference for signed changes. Encode missing values, zeros, and unmeasured regions separately. Note log transformations, quantile clipping, row standardization, and similar operations beside the axis or colorbar.
+- **Minimize decoration.** Use a white background for statistical plots by default. Keep marks needed to read values, compare groups, and locate features. Remove shadows, 3D effects, decorative color blocks, duplicate titles, and uninformative grids. For dense scatter plots, try smaller markers, transparency, density plots, or magnified views while keeping rare classes and outliers visible.
+- **Establish a text hierarchy.** Panel labels and short column headings may use bold type. Use regular weight for axis titles, numbers, legends, and annotations. Convey hierarchy through position, size, and weight. If there are few curves, label their endpoints directly. For crowded labels, try repositioning, wrapping, enlarging the panel, or removing repeated text before reducing the font size.
+- **Label precisely.** Match decimal places to measurement precision. Use consistent units and significant figures for each metric. Use `−`, `×`, `±`, `µm`, `log₂`, `10⁻⁴`, superscripts, and subscripts correctly. Preserve the original capitalization and symbols of gene, protein, and cell type names.
 
-### 1.3 统计图的读数规则
+### 1.3 Reading statistical plots
 
-- 每个点、每条连线、每个区间都应有明确的统计单位。患者、组织芯、视野、细胞和模型重复分开计数。患者间比较优先展示患者层面的点或估计值。多次测量按对象 ID 配对，缺失配对处断开。
-- 小样本优先保留原始点。汇总值与误差线成对标明，如均值与标准差、中位数与四分位距、效应估计与 95% 置信区间。复用已经确定的估计量、区间和多重检验校正结果，避免绘图库默认重新汇总或重新抽样。
-- 柱长表示绝对量时从零起。差值参考线取 0，比值原尺度参考线取 1。比例写明分母，区分相对变化与百分点差。不同组共用坐标时保持范围与变换一致，独立尺度应明确标出。
-- **统计标注的取舍。** 逐项判断移去标注后，读者能否辨认比较对象、读出数值并理解差异。仍能读懂时，省去该标注。样本量、观测数、期望数、百分比、精确 P 值和检验细节优先写入图注或正文。正文与图注按组别、样本编号或面板顺序对应到图中。
-- 统计量本身是比较对象时，保留表达分布、效应量和不确定性所需的点、线、区间与坐标尺度。只有直接读数或判定阈值需要时，才在图内补充对应数字。多重比较可集中展示在效应图、矩阵或表中。
+- Make the statistical unit clear for every point, connecting line, and interval. Count patients, tissue cores, fields of view, cells, and model replicates separately. For comparisons across patients, prioritize patient-level points or estimates. Pair repeated measurements by subject ID and break lines where a paired measurement is missing.
+- Show individual data points for small samples whenever possible. Identify the summary statistic and its error bars together, such as the mean and standard deviation, median and interquartile range, or effect estimate and 95% confidence interval. Reuse the chosen estimates, intervals, and multiple-testing corrections. Prevent plotting libraries from aggregating or resampling the data again by default.
+- Start bars at zero when their lengths represent absolute quantities. Use a reference line at 0 for differences and at 1 for ratios on the original scale. State the denominator for proportions and distinguish relative changes from percentage-point differences. Keep limits and transformations consistent across groups that share axes. Mark independent scales explicitly.
+- **Select statistical annotations.** Consider each annotation individually. Omit it if readers can still identify the comparison, read the values, and understand the difference. Prefer the caption or main text for sample sizes, observed counts, expected counts, percentages, exact P values, and test details. Match descriptions to the figure by group, sample ID, or panel order.
+- When the comparison concerns the statistics themselves, keep the points, lines, intervals, and scales needed to show distributions, effect sizes, and uncertainty. Add numerical labels only when readers need them to read a value directly or assess a threshold. Consider grouping multiple comparisons in an effect plot, matrix, or table.
 
-## 2. Notebook 展示与重绘
+## 2. Displaying and redrawing figures in notebooks
 
-- 默认每个绘图单元展示一张图，图形以 PNG 内嵌在源 Notebook 中。
-- 仅重绘已有结果时，先定位绘图单元及其依赖，区分读取已有结果、生成图形和更新模型参数的步骤。直接使用已保存的产物，只执行重绘需要的数据读取、整理与绘图步骤。
+- By default, display one figure per plotting cell and embed it as a PNG in the source notebook.
+- To replot existing results, first locate the plotting cells and their dependencies. Distinguish steps that load results, generate figures, and update model parameters. Reuse saved outputs and run only the data loading, preparation, and plotting steps needed to redraw the figure.
 
-## 3. 独立图件、图例与色条
+## 3. Stand-alone figures, legends, and colorbars
 
-- 仅按用户要求另存独立图件。按最终使用尺寸确定画幅、分辨率和背景。需要更高分辨率或透明背景时，从原始绘图对象按目标规格重新导出。
-- 完整图保留解释图形所需的轴标签、分组、图例和色条。统计标注按第 1.3 节取舍。透明输出需同时考虑画布和图形面板的背景。
-- 分别交付主图、图例和色条时，各组件沿用同一颜色映射、范围与标签。主面板只隐藏已经拆出的部分，保留其余标注。按最终版面确定独立组件的尺寸。
+- Save stand-alone figures only on request. Choose canvas dimensions, resolution, and background for the final placement size. For higher resolution or transparency, re-export from the original plotting object at the target specifications.
+- Retain the axis labels, grouping information, legends, and colorbars needed to interpret the complete figure. Select statistical annotations according to Section 1.3. For transparent output, consider both the canvas and the plot panel backgrounds.
+- When delivering the main plot, legend, and colorbar separately, keep their color mappings, ranges, and labels consistent. Hide only the extracted components in the main panel and retain the other annotations. Size each component for the final layout.
 
-### 3.1 成稿尺寸与格式
+### 3.1 Final dimensions and file formats
 
-- 从最终放置宽度反推画布、字号和线宽。排版用 mm，字号和印刷线宽用 pt。Matplotlib 和 R 的英寸设备用 `英寸 = mm / 25.4`。缩放整图时，实际字号等于源字号乘以放置宽度与源宽度之比。
-- 在没有指定字号时，论文图可从面板编号 9–10 pt、轴标题与列标题 8–9 pt、刻度与图例 7–8 pt、细轴线 0.5–0.75 pt 起排。按最终版宽和字形调整。幻灯片按投影视距单独排版。
-- 统计图、线图和示意图优先输出 PDF 或 SVG。大规模散点、组织切片和密集热图可单独栅格化，保留轴、文字、图例、定位标记及比例尺的矢量对象。PDF 检查字体嵌入，SVG 需要继续编辑时保留文本对象。
-- 位图按最终尺寸计算。所需像素数为 `向上取整(宽度 mm × 目标 ppi / 25.4)`，有效像素密度为 `原始像素宽 × 25.4 / 放置宽度 mm`。例如，176 px 的裁区排到 29 mm 宽时约为 154 ppi。需要更清晰的细节时，优先回到高分辨率源图、原始分割边界或缩小放置尺寸。修改分辨率标签或插值放大不会增加采集细节。
+- Work back from the final placement width to determine canvas dimensions, font sizes, and line widths. Use mm for layout and pt for font sizes and printed line widths. For Matplotlib and R devices that use inches, use `inches = mm / 25.4`. After scaling the entire figure, the effective font size equals the original font size multiplied by the ratio of the placement width to the original width.
+- When sizes are unspecified, start with 9–10 pt for panel labels, 8–9 pt for axis titles and column headings, 7–8 pt for tick labels and legends, and 0.5–0.75 pt for thin axis lines in manuscript figures. Adjust for the final width and typeface. Design slides separately for the viewing distance of the projected image.
+- Prefer PDF or SVG for statistical plots, line drawings, and schematics. Large scatter plots, tissue sections, and dense heatmaps can be rasterized separately while keeping axes, text, legends, region markers, and scale bars as vector objects. Check font embedding in PDFs and retain text objects in SVGs that require further editing.
+- Calculate raster dimensions at the final placement size. The required pixel count is `ceil(width in mm × target ppi / 25.4)`. The effective pixel density is `original width in pixels × 25.4 / placement width in mm`. For example, a 176 px crop placed at a width of 29 mm yields about 154 ppi. To show finer detail, use a higher-resolution source image, recover the original segmentation boundaries, or reduce the placement size. Changing resolution metadata or upsampling by interpolation adds no detail to the acquired image.
 
-### 3.2 软件导出
+### 3.2 Export settings by software
 
-- **Python**　在局部 `matplotlib.rc_context` 中设置第 0 节的字体与颜色。PDF 可用 `pdf.fonttype=42`，SVG 保留文字可用 `svg.fonttype='none'`。对密集数据层设置 `rasterized=True`，由 `savefig` 的 `dpi` 控制其输出分辨率。用于后续对齐的独立面板预留固定页边，逐图使用 `bbox_inches='tight'` 会使画布随标签长度改变。
-- **R**　用 `source()` 载入[配套函数](script/r_figure_components.R)，传入相对于本文档所在目录解析出的绝对路径。`export_grob_component()` 导出整图 PNG，`export_ggplot_components()` 可按 `legend_aesthetics` 与 `colorbar_aesthetics` 拆分图例和色条。矢量 PDF 用 `grDevices::cairo_pdf`，SVG 用 `svglite::svglite`，TIFF 可用 `ragg::agg_tiff`。同时设置主题、独立文字图层与导出设备的字体。
+- **Python.** Set the font and colors from Section 0 within a local `matplotlib.rc_context`. Use `pdf.fonttype=42` for PDF and `svg.fonttype='none'` to keep SVG text editable. Set `rasterized=True` for dense data layers and use the `dpi` argument of `savefig` to control their resolution. Reserve fixed margins for separate panels that will be aligned later. Using `bbox_inches='tight'` on each plot makes canvas dimensions vary with label length.
+- **R.** Load the [companion functions](script/r_figure_components.R) with `source()`. Pass the absolute path resolved relative to the directory containing this guide. Use `export_grob_component()` for a PNG of the full figure. Use `export_ggplot_components()` to separate legends and colorbars with `legend_aesthetics` and `colorbar_aesthetics`. Use `grDevices::cairo_pdf` for vector PDF, `svglite::svglite` for SVG, and optionally `ragg::agg_tiff` for TIFF. Set the font in the theme, individual text layers, and export device.
 
-### 3.3 交付前看成图
+### 3.3 Inspecting the final figure before delivery
 
-**整图验收标准**　逐项审查图中的文字、标注、图例和装饰元素。凡删除后不影响科学信息准确传达的，默认删除。
+**Acceptance criterion for the complete figure.** Review each text element, annotation, legend, and decorative element. By default, remove anything that can be omitted while still conveying the scientific information accurately.
 
-局部修改后也要审阅整幅图，包括沿用的行列标题、共享图例、色条说明和面板编号。对照各面板和图注，删去重复说明与多余前缀。删减后应能准确识别比较对象，读出数值与尺度，判断颜色、符号和定位标记分别对应哪些面板与数据。
+Review the entire figure even after a local change, including existing row and column headings, shared legends, colorbar labels, and panel labels. Compare the panels with the caption and remove repeated explanations and unnecessary prefixes. Readers should still be able to identify the comparison, read values and scales, and match colors, symbols, and region markers to the correct panels and data.
 
-按最终放置尺寸查看成图。先看主要比较和阅读顺序，再看每个面板的标签、轴框、标记与遮挡。核对图例与数据的对应关系、字体替换、裁切和位图清晰度。交付对象包含论文或幻灯片时，在实际页面中检查缩放和换行。修正具体问题后复看受影响的面板与整图。
+Inspect the figure at the final placement size. Check the main comparison and reading order first, then inspect the labels, plot boundaries, markers, and overlaps in each panel. Verify that the legends match the data and check for font substitutions, clipping, and raster sharpness. When delivering a manuscript or slide deck, examine scaling and line wrapping on the actual pages or slides. After correcting an issue, review the affected panels and the complete figure again.
 
-## 4. 使用 draw.io 组装论文图版
+## 4. Assembling manuscript figures in draw.io
 
-在 draw.io 中统一安排版面和共享标注。多面板结果图按第 5.2 节处理编号，Overview 按第 5.4 节处理。已有图版优先在原 `.drawio` 文件中局部替换，保留修改范围外的元素。
+Use draw.io to arrange the entire layout and shared annotations. For panel letters in multipanel results figures, follow Section 5.2. For methods overviews, follow Section 5.4. When revising an existing layout, replace the relevant elements in the original `.drawio` file wherever possible. Preserve elements outside the scope of the revision.
 
-### 4.1 从面板到整图
+### 4.1 From individual panels to a complete figure
 
-1. **准备素材。** 按第 5 节明确面板与源图的对应关系。统计图、线图和矢量示意图优先从绘图对象导出 SVG。显微图、组织切片和高密度数据层使用原始清晰度的 PNG。保留与数据坐标绑定的轴、刻度、误差线及必要标记。拆出的图例或色条与原面板共用颜色映射。
-2. **建立画布。** 以成稿宽度设置页面，只给实际使用的标签和图例留位。使用对齐、等距分布和吸附工具安排面板。参考线、网格仅供编辑定位。保留宽高比，按图内绘图区边缘对齐。
-3. **按对象编辑。** 将数据面板作为独立图片[嵌入 draw.io](https://www.drawio.com/docs/manual/insert/add-images/)，按内容与来源命名。对象名仅供编辑定位。普通 SVG 和 PNG 导入后各为一个图片对象。点、线、轴或图内统计值有变动时，回到绘图源对象重导。需要显示的面板字母、行列标题和公共标注使用 draw.io 原生文本。共享图例可单独嵌入，需逐项修改的图例使用原生符号和文字。
-4. **标记与分组。** 全景定位框、局部图区域编号等可用原生对象，按源图坐标放置。已有精确几何标记的源图沿用原标记。将底图与对应标记成组，保留文字与标记的独立编辑能力。替换图像涉及裁区、内边距或缩放变化时重新定位标记。共享内容置于独立图层。
-5. **输出。** 保留可编辑的 `.drawio` 源文件，整图默认交付 PDF。按页面尺寸导出时保留设定的页边，按内容裁边时重新核对实际放置尺寸。关闭网格、页眉页脚和额外装饰。使用本地 Times New Roman 时优先本地导出或[本地打印到 PDF](https://www.drawio.com/docs/manual/export/export-to-pdf/)，检查最终字形、面板比例、裁边与图像清晰度。
+1. **Prepare the source material.** Match each panel to its source figure as described in Section 5. For statistical plots, line drawings, and vector schematics, prefer SVG exports from the original plotting objects. Use PNG files at their original resolution for micrographs, tissue sections, and dense data layers. Preserve axes, ticks, error bars, and essential marks tied to data coordinates. Extracted legends and colorbars must retain the color mapping of their source panels.
+2. **Set up the canvas.** Set the page to the final width. Reserve space only for the labels and legends in use. Arrange panels with the alignment, even spacing, and snapping tools. Use guides and grids only for positioning during editing. Preserve aspect ratios and align panels by the edges of the plotting areas.
+3. **Edit individual objects.** [Embed each data panel in draw.io](https://www.drawio.com/docs/manual/insert/add-images/) as a separate image. Name objects by content and source so they are easy to find while editing. Each ordinary SVG or PNG imports as one image object. To change points, lines, axes, or statistical values inside a panel, re-export it from the source plotting object. Use native draw.io text for visible panel letters, row and column headings, and shared annotations. Embed a shared legend as a separate image or use native symbols and text when individual entries need to remain editable.
+4. **Annotate and group.** Use native objects for features such as region boxes on an overview image and region identifiers on magnified views. Position them using the source image coordinates. Retain precise geometric annotations already in the source image. Group each image with its annotations while keeping text and markers individually editable. Reposition markers if a replacement image changes the crop, padding, or scale. Place shared elements on a separate layer.
+5. **Export.** Keep the editable `.drawio` source file and deliver the full figure as a PDF by default. When exporting at page size, preserve the specified margins. When cropping to content, recheck the actual placement size. Turn off grids, headers, footers, and extra decoration. When using a local installation of Times New Roman, prefer local export or [printing to PDF locally](https://www.drawio.com/docs/manual/export/export-to-pdf/). Check the final glyphs, panel proportions, cropping, and image sharpness.
 
-### 4.2 用户指定 PowerPoint 时
+### 4.2 When the user requests PowerPoint
 
-- 根据最终页面尺寸安排面板、图例、色条与图注。沿用原图的编号方式，图题、图注和已有的面板字母使用可编辑文本。
-- 位图面板按原始宽高比放置。需要逐项编辑的文字、箭头、连接线和图形使用 PowerPoint 原生对象。
-- 从 [ppt_figure_assembly.py](script/ppt_figure_assembly.py) 导入所需函数。调用 `add_text()`、`add_panel()` 和 `add_figure_page()` 时，均显式传入 `font="Times New Roman"`，分别传入 `color="000000"`、`letter_color="000000"` 和 `text_color="000000"`。`add_guide()` 放置图例或色条图片，图片内部文字应在源图中设置。
+- Arrange panels, legends, colorbars, and captions for the final slide dimensions. Preserve the original numbering scheme. Use editable text for figure titles, captions, and existing panel letters.
+- Keep the original aspect ratio of raster panels. Use native PowerPoint objects for text, arrows, connectors, and shapes that require individual editing.
+- Import the required functions from [ppt_figure_assembly.py](script/ppt_figure_assembly.py). Explicitly pass `font="Times New Roman"` to `add_text()`, `add_panel()`, and `add_figure_page()`. Pass `color="000000"`, `letter_color="000000"`, and `text_color="000000"` to those functions, respectively. Use `add_guide()` to place a legend or colorbar image. Set the text inside the image in the source figure.
 
-## 5. 论文组图与已有图件精修
+## 5. Designing multipanel figures and refining existing figures
 
-### 5.1 从比较任务确定面板
+### 5.1 Choosing panels for the comparison
 
-用一句话写出整图要回答的问题。给每个面板分配一项读图任务，标明对应的样本、变量、对照与数据来源。优先让读者看清主要比较及其变异，再安排解释差异所需的局部细节和对照。每个附加面板应提供主图中看不到、又直接回答研究问题的比较。省去重复呈现正文数字的统计侧栏、小型条形图和结论框，将腾出的空间分给主要数据和局部细节。不同样本、条件和不一致的结果仍按研究设计完整呈现。
+State the question the entire figure should answer in one sentence. Assign each panel one task for the reader and identify the corresponding samples, variables, controls, and data sources. Make the main comparison and its variability easy to see first. Then arrange the local details and controls needed to explain the differences. Each additional panel should contribute a comparison that directly addresses the research question and is absent from the main plot. Omit statistical sidebars, miniature bar charts, and conclusion boxes that repeat numbers in the text. Use the space for the main data and local detail. Show all samples, conditions, and discordant results required by the study design.
 
-| 读图任务 | 建议布局 | 让读者直接对照的内容 |
+| Reader’s task | Suggested layout | Details to compare directly |
 |---|---|---|
-| 比较方法在同一批样本上的表现 | 左侧宽面板展示各样本的配对结果，右侧展示差值及区间 | 方法顺序、配对 ID、改善方向和差值零线 |
-| 解释组织中某种细胞关系 | 全景与同一区域的放大图相邻，跨样本比较按研究问题单独安排 | 样本编号、细胞颜色、定位框、比例尺和邻域范围 |
-| 比较多个标记物或条件 | 行放样本或条件，列放通道或标注，行列标题各写一次 | 同一视野的方向和裁区、同一通道的显示范围 |
-| 从总体结果追踪个体异质性 | 上方宽图展示总体分布，下方对齐亚组效应和样本量 | 相同指标、组序、区间定义和独立样本数 |
-| 说明方法改进并展示关键结果 | 按第 5.4 节设计 Overview | 对照方法与所提方法在哪一步产生差异，差异如何体现在输出中 |
+| Compare methods on the same samples | Use a wide panel on the left for paired results by sample and a panel on the right for differences and their intervals | Method order, paired IDs, direction of improvement, and the zero line for differences |
+| Interpret a relationship between cells in tissue | Place an overview image beside a magnified view of the same region. Arrange comparisons across samples separately according to the research question | Sample IDs, cell colors, region boxes, scale bars, and neighborhood extent |
+| Compare markers or conditions | Use rows for samples or conditions and columns for channels or annotations. Give each row and column a single heading | Orientation and crop of the same field of view, display range for the same channel |
+| Trace individual heterogeneity from an overall result | Place a wide plot of the overall distribution above aligned subgroup effects and sample sizes | Common metric, group order, interval definitions, and independent sample counts |
+| Explain a methodological improvement and show the key result | Design a methods overview as described in Section 5.4 | Where the reference and proposed methods diverge and how that difference appears in the output |
 
-### 5.2 画布、对齐与图例
+### 5.2 Canvas, alignment, and legends
 
-1. **分配面积。** 先按第 3.1 节确定成稿尺寸。可把可用宽度划为 12 个等宽单元，按 8 + 4、6 + 6 或 4 + 4 + 4 分配。曲线密集、标签较长或需辨认细胞边界的面板分配更多面积。面板大小由最小可读细节决定。
-2. **计算净宽。** 等宽面板的宽度为 `(总宽 − 左右边距之和 − 侧栏宽度 − 全部间距之和) / 面板数`。例如，可用宽度 178 mm、三列之间各留 2 mm 时，每列 58 mm。标题、图例、色条和轴标签均占用版面，先给这些元素留出空间。
-3. **对齐绘图区。** 同行对齐绘图区的上沿、下沿或共同基线，同列对齐轴线或图像边界。轴标签宽度不同时给同列预留最大标签宽度。组内间距小于组间间距，行列标题靠近其对应面板。保持照片和空间图的原始纵横比。
-4. **多面板结果图的编号。** 需要分别引用的独立面板按阅读顺序编号，组图时统一加一次。编号通常放在面板左上方的白色留边内，字号、大小写、字重和相对位置一致。区域编号用于定位。一幅全景对应一个局部图时，用相邻位置和定位框建立对应关系。同一全景有多个裁区时，给定位框和局部图标上相同的区域编号。
-5. **合并读图信息。** 颜色、形状、量纲、变换、取值范围和类别含义相同才能共享图例或色条。离散图例按读图顺序排列，连续色条靠近对应面板，标出端点、单位和必要的中点。图例只有少数条目时可直接标在对象附近。保留读者判断截断、缺失和独立尺度所需的标识。
+1. **Allocate space.** Determine the final dimensions using Section 3.1. One option is to divide the available width into 12 equal units and allocate them as 8 + 4, 6 + 6, or 4 + 4 + 4. Give more space to panels with dense curves, long labels, or cell boundaries that readers need to distinguish. Let the smallest detail readers must resolve determine the panel size.
+2. **Calculate usable width.** For equal-width panels, each panel’s width is `(total width − sum of left and right margins − sidebar width − sum of all gaps) / number of panels`. For example, with 178 mm of usable width and a 2 mm gap between adjacent columns, each of three columns measures 58 mm. Reserve space for titles, legends, colorbars, and axis labels before placing the panels.
+3. **Align plotting areas.** Within a row, align the upper edges, lower edges, or a common baseline of the plotting areas. Within a column, align axes or image boundaries. When axis label widths vary, allow enough space for the widest label in that column. Use smaller gaps within groups than between groups. Keep row and column headings close to their panels. Preserve the original aspect ratios of photographs and spatial maps.
+4. **Label panels in multipanel results figures.** Label independently cited panels in reading order. Add the labels once during assembly. Place them in the white margin at the upper left of each panel by default. Keep font size, case, weight, and relative position consistent. Region identifiers locate specific areas. For one magnified view per overview image, use adjacent placement and a region box to show the correspondence. For multiple crops from one image, give each box and its magnified view the same region identifier.
+5. **Consolidate legends and scale information.** Share a legend or colorbar only when colors, shapes, physical dimensions, transformations, ranges, and category meanings match. Order discrete legend entries in reading order. Place continuous colorbars near the relevant panels and label endpoints, units, and any necessary midpoints. For a few entries, consider labeling the objects directly. Retain indicators of clipping, missing data, and independent scales.
 
-### 5.3 参考图迁移与精修顺序
+### 5.3 Adapting a reference figure and refining the layout
 
-- 参照已有图时，先提取主次面积比、阅读顺序、轴框位置、行列间距、字号层级和图例位置。将这些关系应用到本项目的数据与标签长度。参考图中的类别、趋势、显著性和样本数均由当前结果替换。
-- 精修前固定数据与面板的对应关系、统计定义、配对、坐标变换和已有色彩语义。先调面板尺寸与留白，再处理坐标轴、标签、图例，最后微调点径、线宽、颜色和输出格式。源图内重复的标题、图例和编号在源对象中处理。
-- 在相同成稿宽度下对照原图和修改稿。缩看时能找到主要比较，按成稿尺寸能读清最小文字和关键数据点，放大时能确认图像边界、标记位置和裁切。发现遮挡时优先移动文字或增大面板，保留数据点的实际位置。
+- When working from a reference figure, first determine the relative areas of primary and secondary elements, reading order, plot frame positions, row and column gaps, font size hierarchy, and legend placement. Adapt these relationships to the current data and label lengths. Use categories, trends, significance results, and sample sizes from the current analysis.
+- Before refining the figure, fix the correspondence between data and panels, statistical definitions, pairings, coordinate transformations, and existing color meanings. Adjust panel sizes and white space first, followed by axes, labels, and legends. Fine-tune marker diameters, line widths, colors, and output format last. Resolve duplicate titles, legends, and panel labels in the source plotting objects.
+- Compare the original and revised figures at the same final width. When zoomed out, the main comparison should be apparent. At final size, the smallest text and key data points should be legible. Zoom in to check image boundaries, marker placement, and cropping. If elements overlap, first move the text or enlarge the panel. Preserve the actual positions of data points.
 
-### 5.4 Figure 1 的通用构图与方法总览图（Overview）
+### 5.4 Composing Figure 1 and designing a methods overview
 
-#### 5.4.1 先确定读者第一眼要看清的内容
+#### 5.4.1 Decide what readers should see first
 
-Figure 1 可以介绍研究设计、说明方法贡献，也可以直接展示主要发现。先按第 0 节确定一条核心信息，再决定哪些对象需要并排比较、哪些步骤有先后关系、哪些细节需要放大。若主要发现需要多个独立面板分别举证，按第 5.1–5.2 节组图。正文首图与单独提交的图形摘要分别按各自用途确定尺寸和说明方式。
+Figure 1 can introduce the study design, explain a methodological contribution, or present the main finding directly. Identify one central message using Section 0. Decide which objects readers should compare side by side, which steps follow a sequence, and which details need magnification. If separate panels must each supply evidence for the main finding, assemble the figure according to Sections 5.1–5.2. Choose dimensions and explanatory text separately for the first figure in the main text and a graphical abstract submitted as a separate item.
 
-方法改进类论文优先用一幅连续的 Overview 串起**研究对象 → 现有方法遇到的问题 → 改变的关键操作 → 可观察的结果**。这是叙述顺序，画面可以合并共同步骤，让问题和改进在同一位置直接对照。无需把四项分别画成带标题的方框。
+For a paper that improves a method, prefer one continuous overview linking **the subject of the study → the problem the existing method encounters → the key operation that changes → the observable result**. This sequence guides the narrative. The layout can combine shared steps so readers can compare the problem and the improvement at the same point. The four elements need no separate labeled boxes.
 
-#### 5.4.2 按信息关系选择主布局
+#### 5.4.2 Choose the main layout to match the relationships
 
-| 布局 | 适用关系 | 构图要点 |
+| Layout | When to use it | Composition |
 |---|---|---|
-| 线性流程 | 从输入到输出有明确先后顺序 | 从左到右或从上到下排列。相邻步骤保留同一对象，突出实际发生的变换。 |
-| 平行对比 | 同一任务下比较方法或条件 | 共同输入画一次，对齐关键操作和输出。上下两行与左右两列是同一布局的两种方向。 |
-| 嵌套放大 | 同一对象需要在不同尺度观察 | 在全景中定位，再把相应局部紧邻放置。保持对象身份、方向和颜色一致，实测图按第 6 节标定。 |
-| 分支汇聚 | 多路数据或计算共同产生一个结果 | 标清分支来源，在实际发生融合的步骤汇合。各自产生独立结果的路径分别保留输出。 |
-| 中心辐射 | 同一核心方法支持多个相互独立的应用 | 中心放共同方法，外围放同级应用。用间距和连接关系表达归属，避免让应用看起来有先后顺序。 |
-| 循环 | 存在反馈、迭代更新或周期过程 | 标清返回哪一步、反馈什么信息。迭代算法按需标出退出条件和最终输出。 |
+| Linear flow | The steps from input to output follow a clear sequence | Arrange steps left to right or top to bottom. Keep the same object visible across adjacent steps and emphasize the transformation that actually occurs. |
+| Parallel comparison | Methods or conditions address the same task | Show the shared input once. Align key operations and outputs. Use two rows or two columns for the two orientations of this layout. |
+| Nested magnification | Readers need to inspect the same object at different scales | Locate the region in the overview image and place its magnified view next to it. Keep object identity, orientation, and color consistent. Calibrate acquired images according to Section 6. |
+| Converging branches | Multiple data streams or computations produce a joint result | Identify the source of each branch. Join the branches at the actual fusion step. Retain separate outputs for paths that produce independent results. |
+| Hub and spoke | A single core method supports several independent applications | Place the shared method in the center and the applications at the same level around it. Use spacing and connections to show how they relate to the method. Keep the applications visually independent of any sequence. |
+| Cycle | A process involves feedback, iterative updates, or periodic behavior | Show where the process returns and what information feeds back. For iterative algorithms, include the stopping condition and final output as needed. |
 
-#### 5.4.3 组合布局与视觉层次
+#### 5.4.3 Combining layouts and establishing a visual hierarchy
 
-- **先选主布局，再补必要的局部关系。** 例如，比较两种空间分析方法时，可在左侧用全景和一次局部放大交代共同输入，中间上下对齐两种方法的关键操作，右侧分别接同一指标的实测结果。读者沿每行追踪一种方法，沿每列比较同一步骤。单一方法沿真实流程展开，不虚构对照。
-- **方法改进优先采用平行对比。** 默认上排为对照方法、下排为所提方法。竖向阅读时可改为左列对照、右列所提方法。两路使用相同的视觉权重，保持未变化对象的相对位置、形状与颜色含义一致。用选择范围、连接关系或分布变化突出方法差异，结果按第 1 节统一尺度。
-- **把主要空间留给决定结论的差异。** 先保证关键操作和结果在成稿尺寸下清楚可辨，再分配背景与辅助信息的面积。面积比例随内容调整。能靠相邻位置和对齐表达的关系，省去连线。箭头用于表示有方向的过程或依赖，局部放大用定位框与引线。
-- **区分示意与实测。** 并列展示时用短标签区分，示例来源、选择依据和适用范围写入图注。保留相近或方向相反的实测结果。缺少实测结果时只展示输出形式。
+- **Choose the main layout first, then add necessary local relationships.** For example, when comparing two spatial analysis methods, use an overview image and one magnified view on the left to establish the common input. Align the key operations of the two methods in two rows in the middle. Place the measured results for the same metric on the right of each row. Readers can follow each method along a row and compare the same step down a column. For a single method, follow its actual workflow and omit invented controls.
+- **Prefer a parallel comparison for methodological improvements.** By default, put the reference method in the top row and the proposed method in the bottom row. For a vertical reading direction, place the reference on the left and the proposed method on the right. Give both paths equal visual weight. Preserve relative positions, shapes, and color meanings for unchanged objects. Highlight differences in the extent of selection, connectivity, or distributions. Use common scales for results as described in Section 1.
+- **Give the most space to differences that determine the conclusion.** Make the key operations and results distinguishable at final size before allocating space to background and supporting information. Adjust proportions to the content. Omit connectors where proximity and alignment convey the relationship. Use arrows for directed processes or dependencies and region boxes with leader lines for magnified views.
+- **Distinguish illustrations from measurements.** When the two appear side by side, identify them with short labels. State the source, selection criteria, and scope of the examples in the caption. Retain measurements that are similar or show effects in opposite directions. If measurements are unavailable, show only the form of the output.
 
-#### 5.4.4 Overview 的标注与验收
+#### 5.4.4 Labeling and reviewing the overview
 
-- **图内少写解释。** 保留方法名、对象名和读数所需的短标签、图例、单位与阈值。省去复述流程的整句、步骤小标题、优劣评价和结论框。机制解释和统计细节放入图注或正文。变量、公式和维度只在辨认关键操作确有需要时出现。
-- **默认不添加 A、B、C 等面板编号。** 连续步骤、比较路径和相邻输出用方法名或位置定位，正文可直接引用整图。仅在用户指定或目标期刊明确要求时添加面板编号。样本 ID、必要的区域标记和数学变量按各自含义保留。
-- **按成稿宽度验收。** 遮住图注，检查能否找到研究对象、辨认核心操作并追踪到对应输出。对比图再检查能否直接看出原方法遇到的问题、改动位置及实测差异。若必须依赖长句才能读懂，先调整布局和图形编码。
+- **Keep explanations in the figure brief.** Retain method and object names, short labels, legends, units, and thresholds needed to read values. Omit full sentences that repeat the workflow, step headings, judgments of relative merit, and conclusion boxes. Put mechanistic explanations and statistical details in the caption or main text. Include variables, equations, and dimensions only when readers need them to identify key operations.
+- **Omit panel letters such as A, B, and C by default.** Use method names or positions to identify successive steps, comparison paths, and adjacent outputs. The main text can cite the figure as a whole. Add panel letters only when the user or target journal explicitly requires them. Retain sample IDs, necessary region labels, and mathematical variables according to their respective meanings.
+- **Review at the final width.** Cover the caption and check whether readers can locate the study subject, recognize the core operation, and follow it to the corresponding output. In comparison figures, check that readers can also see the problem with the original method, where the method changed, and the measured difference. If the figure needs long sentences to make sense, revise the layout and visual encoding first.
 
-## 6. 显微图、空间组学图与局部定量
+## 6. Microscopy, spatial omics, and local quantification
 
-### 6.1 根据数据来源选择表现形式
+### 6.1 Choose a representation based on the source data
 
-| 已有输入 | 图中展示 | 绘制要点 |
+| Available input | What to show | Plotting considerations |
 |---|---|---|
-| 原始多通道像素和采集元数据 | 单通道强度、伪彩合成或组织背景 | 保留通道名、像素尺寸、显示范围及伪彩对应关系 |
-| 实例分割标签图和逐细胞注释 | 按分割轮廓着色的细胞类型、特征或状态 | 用图像 ID 与分割标签联合匹配细胞表，区分背景、未匹配区域与未分类细胞 |
-| 细胞质心或测序捕获点 | 空间点图或捕获点覆盖图 | 固定纵横比，说明点径代表的含义。圆点表示采样位置，轮廓图需有分割依据 |
-| 已计算的预测值、空间平滑量或邻域结果 | 预测图、空间场或邻域叠加图 | 标明预测或汇总的对象、单位、作用范围和与观测图的对应关系 |
+| Raw multichannel pixels and acquisition metadata | Single-channel intensities, a pseudocolor composite, or a tissue background | Retain channel names, pixel dimensions, display ranges, and the mapping from channels to pseudocolors. |
+| An instance segmentation label image and per-cell annotations | Cell types, features, or states colored within segmented cell boundaries | Match the cell table using both image ID and segmentation label. Distinguish the background, unmatched regions, and unclassified cells. |
+| Cell centroids or sequencing capture spots | A spatial scatter plot or a capture spot overlay | Fix the aspect ratio and explain what the point diameter represents. Circles mark sampling locations. Drawing cell outlines requires segmentation data. |
+| Previously computed predictions, spatially smoothed values, or neighborhood results | A prediction map, spatial field, or neighborhood overlay | Identify the quantity predicted or summarized, its units and spatial extent, and how it corresponds to the map of observations. |
 
-### 6.2 对齐、颜色与尺度
+### 6.2 Alignment, color, and scale
 
-- **坐标。** 统一图像 ID、细胞 ID、坐标原点、轴方向和单位。核对像素索引的行列与空间坐标 `(x, y)` 的顺序。裁剪、旋转、翻转、配准或缩放时，对底图、标签图、点、定位框和邻域圆应用同一空间变换。标签图需要重采样时用最近邻，保留整数标签。
-- **强度。** 同一通道做跨样本定量比较时使用可比的采集条件、预处理和显示范围。注明背景处理、变换、截断和饱和范围。各通道独立增强时为各自的范围加标识。合成图旁保留解释重叠所需的单通道图。原图和分析用像素保持原样，亮度与对比度调整作用于整张显示图。
-- **比例尺。** 水平比例尺长度按 `目标长度 µm / 原图横向像素尺寸 (µm/px) × 水平显示缩放倍数` 计算。非方形像素按实际物理尺寸显示。全景和放大图分别计算。缺少物理标定时使用有依据的像素单位。深色区域的尺线与定位标记采用亮色，纯黑文字放在浅底或图像外侧留白。
-- **图像完整性。** 保留原始视野和裁区出处。拼接的视野、非连续泳道或重复使用的对照须明确标示。禁止用生成式补图、局部修饰、删除对象或补画细胞边缘改变实测内容。
+- **Coordinates.** Align image IDs, cell IDs, coordinate origins, axis directions, and units. Check how pixel row and column indices map to spatial coordinates `(x, y)`. Apply the same spatial transformation to the base image, label image, points, region boxes, and neighborhood circles when cropping, rotating, flipping, registering, or scaling. Use nearest-neighbor resampling for label images to preserve integer labels.
+- **Intensity.** For quantitative comparisons of the same channel across samples, use comparable acquisition conditions, preprocessing, and display ranges. Report background processing, transformations, clipping, and saturation ranges. Label each channel’s range when enhancing channels independently. Place the single-channel views needed to interpret overlap alongside the composite. Preserve the original image and pixels used for analysis. Apply brightness and contrast adjustments to the entire displayed image.
+- **Scale bars.** Calculate horizontal scale bar length as `target length (µm) / original horizontal pixel size (µm/px) × horizontal display scale factor`. Display nonsquare pixels according to their physical dimensions. Calculate the bar length separately for each overview and magnified view. When physical calibration is unavailable, use pixel units with a documented basis. Use light colors for scale bars and region markers over dark areas. Place pure black text on a light background or in the margin outside the image.
+- **Image integrity.** Retain the original field of view and document the source of each crop. Explicitly mark stitched fields, noncontiguous lanes, and reused controls. Never alter measured content through generative image completion, local retouching, object removal, or hand-drawn additions to cell boundaries.
 
-### 6.3 全景与局部放大的版式
+### 6.3 Lay out overviews and enlarged regions
 
-1. 全景显示组织边界和选取区域。在源图坐标中给出裁区位置和尺寸，按实际裁区画定位框。按预先约定的区域或选择标准截取，保留边界区域，关闭与目标位置无关的自动居中裁剪。
-2. 局部图沿用全景的朝向和细胞配色。多通道视图复用同一裁区。邻域圆按实际半径绘制，线条清晰且不遮挡细胞。局部图展示全图分析结果时，先从全图结果提取目标对象，保留跨越裁区边缘的邻域关系。
-3. 比较同一组织的多种信号时，按行排列样本，按列排列通道、细胞类型和局部放大图。行首只标样本编号，列标题与同一通道的色条各列一次。以最终版宽下能辨认细胞边界、目标细胞和邻域关系为准调整面板大小。
-4. 仅当跨样本定量比较本身是读图任务时，才增设统计面板。使用全体符合既定条件的样本，说明示例视野的来源。图注写明统计单位、比例的分子与分母，以及按患者汇总、每芯等权平均或合并细胞计数的具体方式。
+1. Show the tissue boundary and selected regions in the overview. Specify the position and dimensions of each crop in source image coordinates. Draw a box around the exact area cropped. Use predefined regions or selection criteria, retain areas near the edges, and disable automatic center cropping that disregards the target location.
+2. Preserve the orientation and cell colors of the overview in the magnified view. Use the same crop for every channel. Draw neighborhood circles at the measured radius, with lines clear enough to see without obscuring cells. To display whole-image analysis results in a crop, first extract the target objects from the full results and retain neighborhood relationships across crop boundaries.
+3. When comparing several signals in the same tissue, arrange samples in rows and channels, cell types, and magnified views in columns. Put only the sample ID at the start of each row. Show each column heading and each channel’s colorbar once. Size the panels so readers can distinguish cell boundaries, target cells, and neighborhood relationships at the final width.
+4. Add a statistical panel only when the figure calls for a quantitative comparison across samples. Include all samples that meet the predefined criteria and identify the source of the example fields. State the statistical unit and each proportion’s numerator and denominator in the caption. Specify how the values were aggregated, whether by patient, by averaging cores with equal weights, or by pooling cell counts.
 
-**空间组图示例**　图版分为四行，每行对应一张组织芯。A–C 展示三种蛋白信号，D 用白框定位，E 放大该区域并用白圈标出邻域半径。底部共用细胞类型图例。各芯的观测数、分母和期望数按行序写入图注，正文概括差异。
+**Example of a spatial figure.** Arrange four tissue cores in four rows, one per row. Panels A–C show three protein signals. A white box in D marks the region enlarged in E, where a white circle indicates the neighborhood radius. Place a shared cell type legend at the bottom. List the observed count, denominator, and expected count for each core in row order in the caption. Summarize the differences in the main text.
 
-## 7. 按图型选择 Python 或 R 软件包
+## 7. Choose Python or R packages by plot type
 
-根据已有数据对象、项目语言和图中需要保留的统计定义选择一列。优先复用项目已有的专业绘图接口，调整主题、尺寸和导出参数。表中的函数是绘图入口。已有汇总值、区间或曲线坐标时直接绘制，沿用原统计结果。用于论文整图时，将绘制完成的数据面板交给第 4 节的 draw.io 工作流。
+Choose the Python or R column based on the available data objects, the project language, and the statistical definitions the figure must preserve. Prefer the specialized plotting interfaces already in use in the project. Adjust the theme, dimensions, and export settings. The tables list functions for generating plots. When summary values, intervals, or curve coordinates are available, plot them directly to preserve the original results. For complete manuscript figures, assemble the finished data panels in draw.io as described in Section 4.
 
-### 7.1 分布、分组与重复测量
+### 7.1 Distributions, groups, and repeated measures
 
-本节 Python 列中的 `ax` 表示 Matplotlib 的 `Axes` 对象，R 列未注明包名的函数来自 `ggplot2`。
+In the Python column, `ax` denotes a Matplotlib `Axes` object. In the R column, functions without a package prefix come from `ggplot2`.
 
-| 比较目的与图型 | Python | R | 选择与读数 |
+| Comparison and plot type | Python | R | Selection and interpretation |
 |---|---|---|---|
-| 观察偏态、长尾或分位数，直方图、经验累积分布图 | `seaborn.histplot`、`seaborn.ecdfplot` | `geom_histogram()`、`stat_ecdf()` | 直方图统一分箱边界，跨样本量比较时区分频数、比例和密度 |
-| 比较独立组，箱线图或小提琴图叠加原始点 | `seaborn.boxplot` 或 `violinplot` 加 `stripplot` | `geom_boxplot()` 或 `geom_violin()` 加 `geom_jitter()` | 小样本优先画点，抖动限于类别轴，叠加全部点时关闭重复的离群点符号 |
-| 比较同一对象的两种结果，配对点图或哑铃图 | `ax.hlines` 加 `ax.scatter` | `geom_segment()` 加 `geom_point()` | 以对象 ID 连接两个值，固定方向，缺失一侧保留有效点 |
-| 观察纵向轨迹，个体折线图 | `seaborn.lineplot(units="id", estimator=None)` | `geom_line(aes(group=id))` | 先按实际时间排序，缺失访视处分段。组估计和区间单独绘制 |
-| 绘制已有估计及区间，点区间图或带状图 | `ax.errorbar`、`ax.fill_between` | `geom_pointrange()`、`geom_ribbon()` | 明确区间定义。`errorbar` 的误差长度由端点与估计值之差得到 |
-| 比较两连续变量，散点图或六边形分箱图 | `ax.scatter`、`ax.hexbin` | `geom_point()`、`geom_hex()` | 点过密时显示每格计数，保留单位与分箱尺度 |
-| 比较两种测量的一致性，差值对均值图 | `ax.scatter` 加 `ax.axhline` | `geom_point()` 加 `geom_hline()` | 横轴为两次测量均值，纵轴为有方向的差值，标出已计算的偏倚和一致性界限 |
-| 比较计数或组成，条形图或堆叠比例图 | `ax.bar`、`ax.barh` | `geom_col()` | 读取已有计数或比例，标明各组分母，保持分组与堆叠顺序一致 |
+| Examine skewness, long tails, or quantiles with a histogram or empirical cumulative distribution plot | `seaborn.histplot`, `seaborn.ecdfplot` | `geom_histogram()`, `stat_ecdf()` | Use the same histogram bin edges. Distinguish counts, proportions, and densities when comparing groups of different sizes. |
+| Compare independent groups with box or violin plots overlaid with raw observations | `seaborn.boxplot` or `violinplot` with `stripplot` | `geom_boxplot()` or `geom_violin()` with `geom_jitter()` | Favor individual points for small samples. Jitter only along the categorical axis. Suppress duplicate outlier symbols when displaying all points. |
+| Compare two results for the same unit with a paired dot plot or dumbbell plot | `ax.hlines` with `ax.scatter` | `geom_segment()` with `geom_point()` | Connect the two values by unit ID. Keep the direction consistent and retain the observed point when its partner is missing. |
+| Show longitudinal trajectories with individual line plots | `seaborn.lineplot(units="id", estimator=None)` | `geom_line(aes(group=id))` | Sort by actual time and break lines at missing visits. Plot group estimates and intervals separately. |
+| Show existing estimates and intervals with a point-range plot or shaded band | `ax.errorbar`, `ax.fill_between` | `geom_pointrange()`, `geom_ribbon()` | Define the interval. For `errorbar`, calculate each error length as the distance between the estimate and the corresponding endpoint. |
+| Compare two continuous variables with a scatter plot or hexagonal binning plot | `ax.scatter`, `ax.hexbin` | `geom_point()`, `geom_hex()` | When points overlap heavily, show counts per bin. Retain the units and bin scale. |
+| Assess agreement between two measurements with a difference-versus-mean plot | `ax.scatter` with `ax.axhline` | `geom_point()` with `geom_hline()` | Plot the mean of the two measurements on the x-axis and the signed difference on the y-axis. Mark the previously calculated bias and limits of agreement. |
+| Compare counts or composition with bar charts or proportional stacked bars | `ax.bar`, `ax.barh` | `geom_col()` | Use existing counts or proportions, label the denominator for each group, and keep the group and stacking orders consistent. |
 
-### 7.2 模型评估、临床结局与亚组
+### 7.2 Model evaluation, clinical outcomes, and subgroups
 
-| 比较目的与图型 | Python | R | 选择与读数 |
+| Comparison and plot type | Python | R | Selection and interpretation |
 |---|---|---|---|
-| 分类判别，ROC 曲线 | `sklearn.metrics.RocCurveDisplay.from_predictions` | `yardstick::roc_curve()` 加 `ggplot2::autoplot()` | 真实标签配连续得分，统一阳性定义、样本集合与得分方向 |
-| 关注阳性检出，PR 曲线 | `sklearn.metrics.PrecisionRecallDisplay.from_predictions` | `yardstick::pr_curve()` 加 `ggplot2::autoplot()` | 标明阳性率，按实际算法区分平均精确率 AP 和梯形积分面积 |
-| 观察类别混淆，混淆矩阵 | `sklearn.metrics.ConfusionMatrixDisplay` | `yardstick::conf_mat()` 加 `ggplot2::autoplot()` | 标出真实与预测所在轴，注明计数、按真实类归一化或按预测类归一化 |
-| 检查预测概率，校准曲线 | `sklearn.calibration.CalibrationDisplay.from_predictions` | `probably::cal_plot_breaks()` | 使用概率及结局，对齐分箱策略、边界和各箱样本数，保留理想校准线 |
-| 比较不同检索深度，Recall@k、Precision@k 或排名曲线 | `ax.step`、`ax.plot` | `ggplot2::geom_step()`、`ggplot2::geom_line()` | 标明查询单位、候选集合、k 和汇总方式，离散 k 保留原取值 |
-| 展示生存随访，Kaplan–Meier 曲线与在险人数 | `lifelines.KaplanMeierFitter.plot_survival_function`、`lifelines.plotting.add_at_risk_counts` | `survival::survfit()`、`survminer::ggsurvplot(risk.table=TRUE)` | 使用既定的生存分析结果，核对时间起点、事件、删失、时间单位及在险表时点 |
-| 比较亚组效应，森林图 | `forestplot.forestplot` | `forestplot::forestplot()` | 估计值与上下限同尺度。HR、OR、RR 常用对数轴和参考值 1，已取对数的效应参考值为 0 |
+| Assess classification discrimination with an ROC curve | `sklearn.metrics.RocCurveDisplay.from_predictions` | `yardstick::roc_curve()` with `ggplot2::autoplot()` | Pair true labels with continuous scores. Use the same positive class, sample set, and score direction across comparisons. |
+| Assess positive case detection with a precision–recall curve | `sklearn.metrics.PrecisionRecallDisplay.from_predictions` | `yardstick::pr_curve()` with `ggplot2::autoplot()` | Report the positive class prevalence. Identify whether the calculation gives average precision (AP) or the area obtained by trapezoidal integration. |
+| Examine classification errors with a confusion matrix | `sklearn.metrics.ConfusionMatrixDisplay` | `yardstick::conf_mat()` with `ggplot2::autoplot()` | Label the true and predicted axes. Specify whether the entries are counts or values normalized by true or predicted class. |
+| Assess predicted probabilities with a calibration curve | `sklearn.calibration.CalibrationDisplay.from_predictions` | `probably::cal_plot_breaks()` | Use probabilities and outcomes. Align the binning strategy, boundaries, and sample counts per bin. Retain the ideal calibration line. |
+| Compare retrieval depths with Recall@k, Precision@k, or a ranking curve | `ax.step`, `ax.plot` | `ggplot2::geom_step()`, `ggplot2::geom_line()` | Specify the query unit, candidate set, k, and aggregation method. Preserve the original discrete values of k. |
+| Show survival follow-up with Kaplan–Meier curves and numbers at risk | `lifelines.KaplanMeierFitter.plot_survival_function`, `lifelines.plotting.add_at_risk_counts` | `survival::survfit()`, `survminer::ggsurvplot(risk.table=TRUE)` | Use the existing survival analysis results. Check the time origin, event definition, censoring, time units, and time points in the risk table. |
+| Compare subgroup effects with a forest plot | `forestplot.forestplot` | `forestplot::forestplot()` | Use the same scale for estimates and both limits. HRs, ORs, and RRs typically use a logarithmic axis with a reference value of 1. For effects already expressed as logarithms, use 0 as the reference. |
 
-### 7.3 单细胞、空间组学与显微成像
+### 7.3 Single-cell data, spatial omics, and microscopy
 
-| 图型及输入 | Python | R | 选择与读数 |
+| Plot type and input | Python | R | Selection and interpretation |
 |---|---|---|---|
-| 细胞类型或批次，分类 UMAP | `scanpy.pl.umap`、`scanpy.pl.embedding` | `Seurat::DimPlot()` | 复用已保存的嵌入和原始细胞 ID，布局见第 1.1 节 |
-| 基因、蛋白或评分，连续特征图 | `scanpy.pl.umap(color=...)` | `Seurat::FeaturePlot()` | 指定表达矩阵、层和截断范围，同一指标跨组共用色标 |
-| 多细胞群的标记物点图 | `scanpy.pl.dotplot` | `Seurat::DotPlot()` | 点大小标明阳性细胞比例及阈值，颜色说明均值及是否逐基因缩放 |
-| 群体汇总表达矩阵 | `scanpy.pl.matrixplot` | `ComplexHeatmap::Heatmap()` 读取群体汇总矩阵 | 明确每格的统计量与分母，基因和群体顺序固定 |
-| 逐细胞表达热图 | `scanpy.pl.heatmap` | `Seurat::DoHeatmap()` | 使用逐细胞矩阵，说明排序、抽样和标准化维度 |
-| 已有轨迹与伪时间 | `scanpy.pl.umap(color="dpt_pseudotime")` | `monocle3::plot_cells(color_cells_by="pseudotime")` | 按实际对象选择已计算字段，标明起点与方向，采样时间另行编码 |
-| 细胞质心空间点图 | `ax.scatter` 加 `ax.set_aspect("equal")` | `ggplot2::geom_point()` 加 `coord_fixed()` | 统一坐标方向、单位和点径，按坐标系决定是否反转纵轴 |
-| 组织背景与捕获点，空间分组或强度图 | [`squidpy.pl.spatial_scatter`](https://squidpy.readthedocs.io/en/stable/api/squidpy.pl.spatial_scatter.html) | `Seurat::SpatialDimPlot()`、`Seurat::SpatialFeaturePlot()` | 对齐切片 ID、底图分辨率、缩放因子与捕获点直径 |
-| 实例掩膜与细胞表，按真实分割区域着色 | [`squidpy.pl.spatial_segment`](https://squidpy.readthedocs.io/en/stable/api/squidpy.pl.spatial_segment.html) 或 `spatialdata-plot` 的 `render_labels` | [`cytomapper::plotCells()`](https://bodenmillergroup.github.io/cytomapper/reference/plotCells.html) | 对齐掩膜标签与 `seg_cell_id` 或 `img_id`、`cell_id` 对应列，保留缺失注释的区域 |
-| 原始成像通道与合成图 | [`spatialdata-plot`](https://spatialdata.scverse.org/projects/plot/en/stable/notebooks/tutorials/getting_started.html) 的 `render_images` | [`cytomapper::plotPixels()`](https://bodenmillergroup.github.io/cytomapper/reference/plotPixels.html) | 使用原始像素层，固定通道顺序、伪彩和同一通道的显示范围 |
-| 原图裁区、局部放大与比例尺 | [FigureFlow 图像面板](https://figureflow.readthedocs.io/en/latest/api_image_panel.html) | `cytomapper` 配合 `EBImage` 裁区，`ggplot2` 空间坐标图用 `coord_fixed()` 设置视窗 | 根据已知坐标和像素标定制作局部素材，全景与放大图交给 draw.io 对齐 |
+| Categorical UMAP of cell types or batches | `scanpy.pl.umap`, `scanpy.pl.embedding` | `Seurat::DimPlot()` | Reuse the saved embedding and original cell IDs. See Section 1.1 for layout. |
+| Continuous feature map of gene expression, protein abundance, or scores | `scanpy.pl.umap(color=...)` | `Seurat::FeaturePlot()` | Specify the expression matrix, layer, and clipping range. Share a color scale across groups for each measure. |
+| Marker dot plot across cell populations | `scanpy.pl.dotplot` | `Seurat::DotPlot()` | Explain the proportion of positive cells encoded by dot size and the threshold for positivity. Define the mean encoded by color and indicate whether scaling is per gene. |
+| Matrix of expression values summarized by population | `scanpy.pl.matrixplot` | `ComplexHeatmap::Heatmap()` with the population summary matrix | Define the statistic and denominator for each entry. Keep gene and population order fixed. |
+| Per-cell expression heatmap | `scanpy.pl.heatmap` | `Seurat::DoHeatmap()` | Use a per-cell matrix. Describe ordering, sampling, and the dimension along which values were standardized. |
+| Existing trajectories and pseudotime | `scanpy.pl.umap(color="dpt_pseudotime")` | `monocle3::plot_cells(color_cells_by="pseudotime")` | Select the precomputed field in the data object. Mark the starting point and direction. Encode sampling time separately. |
+| Spatial scatter plot of cell centroids | `ax.scatter` with `ax.set_aspect("equal")` | `ggplot2::geom_point()` with `coord_fixed()` | Use consistent axis directions, units, and point diameters. Invert the y-axis if the coordinate system requires it. |
+| Spatial groups or intensities at capture spots over a tissue image | [`squidpy.pl.spatial_scatter`](https://squidpy.readthedocs.io/en/stable/api/squidpy.pl.spatial_scatter.html) | `Seurat::SpatialDimPlot()`, `Seurat::SpatialFeaturePlot()` | Match the section ID, base image resolution, scale factor, and capture spot diameter. |
+| Instance masks and a cell table, with colors applied to the segmented regions | [`squidpy.pl.spatial_segment`](https://squidpy.readthedocs.io/en/stable/api/squidpy.pl.spatial_segment.html) or `render_labels` in `spatialdata-plot` | [`cytomapper::plotCells()`](https://bodenmillergroup.github.io/cytomapper/reference/plotCells.html) | Match mask labels to `seg_cell_id` or the corresponding `img_id` and `cell_id` columns. Retain regions with missing annotations. |
+| Raw imaging channels and composites | `render_images` in [`spatialdata-plot`](https://spatialdata.scverse.org/projects/plot/en/stable/notebooks/tutorials/getting_started.html) | [`cytomapper::plotPixels()`](https://bodenmillergroup.github.io/cytomapper/reference/plotPixels.html) | Use the raw pixel layers. Fix channel order, pseudocolor assignments, and the display range for each channel. |
+| Source image crops, magnified views, and scale bars | [FigureFlow image panels](https://figureflow.readthedocs.io/en/latest/api_image_panel.html) | Crop with `cytomapper` and `EBImage`. Set the viewport for spatial plots in `ggplot2` with `coord_fixed()`. | Prepare detail views using known coordinates and pixel calibration. Align the overviews and magnified views in draw.io. |
 
-### 7.4 多组学、生物信息学与分子图
+### 7.4 Multiomics, bioinformatics, and molecular figures
 
-| 图型及输入 | Python | R | 选择与读数 |
+| Plot type and input | Python | R | Selection and interpretation |
 |---|---|---|---|
-| 相关矩阵或距离热图 | `seaborn.heatmap` | `ComplexHeatmap::Heatmap()` | 相关系数用以 0 为中心的色标，距离用顺序色标。展示矩阵一半时保留对应轴标签 |
-| 多层行列注释热图 | `PyComplexHeatmap.ClusterMapPlotter` | `ComplexHeatmap::Heatmap()`、`HeatmapAnnotation()`、`circlize::colorRamp2()` | 固定样本顺序、聚类树、变换维度和注释映射，避免重新聚类改变对应关系 |
-| 差异分析火山图 | `Matplotlib` 加 `adjustText` | `EnhancedVolcano::EnhancedVolcano()` | 使用既定效应量、原始或校正后 P 值，阈值与筛选规则一致，标明显示上限 |
-| 过度代表分析，富集点图 | `gseapy.dotplot` | `enrichplot::dotplot()` | 标明基因集来源、比例分母、命中数和校正后 P 值 |
-| 排序基因集分析，富集曲线 | `gseapy.gseaplot` | `enrichplot::gseaplot2()` | 使用已有排序列表、基因集命中位置和运行富集分数 |
-| 多集合交集，UpSet 图 | `upsetplot.UpSet` | `ComplexUpset::upset()` | 明确对象是否去重以及精确交集或包含式交集，标明集合总量 |
-| 类别流向，桑基图或河流图 | `plotly.graph_objects.Sankey` | `ggalluvial::geom_alluvium()` | 输入有对应关系的对象或流量表，线宽编码实际数量或比例，标明流向 |
-| 基因、蛋白或细胞互作网络 | `networkx.draw_networkx` | `ggraph::ggraph()` 加 `geom_edge_link()` | 固定节点布局，说明边的来源、方向、权重和筛选条件 |
-| 两两联系汇总，弦图 | `pycirclize.Circos.chord_diagram` | `circlize::chordDiagram()` | 行列为已定义群体，扇区顺序固定，带宽对应关系量 |
-| 基因组区间与多轨信号 | `pyGenomeTracks` | `Gviz::plotTracks()` | 对齐参考基因组版本、坐标起点、区间边界和信号尺度 |
-| 谱图匹配，MS/MS 镜像图 | `matchms` 的 `Spectrum.plot_against()` | `Spectra::plotSpectraMirror()` | 标出前体、离子形式、质荷比、强度归一化与配峰容差 |
-| 小分子结构或候选物对照 | `RDKit` 的 `Draw.MolsToGridImage()` | `rcdk::view.image.2d()` | 保留化合物 ID、键型、电荷和立体化学，按相同规则高亮对应原子 |
+| Correlation matrix or distance heatmap | `seaborn.heatmap` | `ComplexHeatmap::Heatmap()` | Center the correlation color scale at 0 and use a sequential scale for distances. Retain the corresponding axis labels when showing half a matrix. |
+| Heatmap with multiple layers of row and column annotations | `PyComplexHeatmap.ClusterMapPlotter` | `ComplexHeatmap::Heatmap()`, `HeatmapAnnotation()`, `circlize::colorRamp2()` | Fix the sample order, dendrograms, transformation axes, and annotation mappings. Avoid reclustering that changes the alignment. |
+| Volcano plot for differential analysis | `Matplotlib` with `adjustText` | `EnhancedVolcano::EnhancedVolcano()` | Use the established effect sizes and raw or adjusted P values. Match the thresholds to the selection criteria and label the upper display limit. |
+| Enrichment dot plot for overrepresentation analysis | `gseapy.dotplot` | `enrichplot::dotplot()` | Specify the gene set source, denominator of the proportion, hit count, and adjusted P value. |
+| Enrichment curve for ranked gene set analysis | `gseapy.gseaplot` | `enrichplot::gseaplot2()` | Use the existing ranked list, gene set hit positions, and running enrichment score. |
+| UpSet plot of intersections among multiple sets | `upsetplot.UpSet` | `ComplexUpset::upset()` | State whether objects were deduplicated and whether intersections are exclusive or inclusive. Label the total size of each set. |
+| Sankey or alluvial diagram of flows between categories | `plotly.graph_objects.Sankey` | `ggalluvial::geom_alluvium()` | Use matched objects or a table of flows. Map flow widths to actual counts or proportions and indicate the direction of flow. |
+| Gene, protein, or cell interaction network | `networkx.draw_networkx` | `ggraph::ggraph()` with `geom_edge_link()` | Fix the node layout. Describe the source, direction, weight, and selection criteria for edges. |
+| Chord diagram summarizing pairwise connections | `pycirclize.Circos.chord_diagram` | `circlize::chordDiagram()` | Use predefined groups for rows and columns. Fix the sector order and map ribbon width to the magnitude of each connection. |
+| Genomic intervals and multitrack signals | `pyGenomeTracks` | `Gviz::plotTracks()` | Align the reference genome build, coordinate origin, interval boundaries, and signal scales. |
+| MS/MS mirror plot for spectral matching | `Spectrum.plot_against()` in `matchms` | `Spectra::plotSpectraMirror()` | Label the precursor, ion form, mass-to-charge ratio, intensity normalization, and peak matching tolerance. |
+| Small-molecule structures or comparisons of candidate compounds | `Draw.MolsToGridImage()` in `RDKit` | `rcdk::view.image.2d()` | Retain compound IDs, bond types, charges, and stereochemistry. Highlight corresponding atoms using the same criteria. |
 
-### 7.5 面板内的排版与标注
+### 7.5 Layout and annotation within a panel
 
-- **共用坐标的分面。** Python 用 `seaborn.FacetGrid` 或 Matplotlib 的 `subplot_mosaic` 与 `layout="constrained"`。R 用 `ggplot2::facet_grid()` 或 `facet_wrap()`。在单个数据面板内组织共享坐标的子图，导出时按实际组图布局留白。
-- **密集标签。** Python 用 `adjustText.adjust_text`，R 用 `ggrepel::geom_text_repel()`。先按科学标准选定标签，在面板尺寸和轴范围确定后排布。需要引线时使用简短黑线，保留标签与原始点的对应关系。
-- **色板和统计主题。** Python 可用 `matplotlib.colormaps`、`seaborn.color_palette` 和 `cnsplots` 的专业图型。R 可用 `viridisLite`、`RColorBrewer` 和 `ggplot2::theme()`。使用第三方主题后按第 0 节设置文字和线条，关闭自动添加的统计检验与无关标注。
+- **Facets with shared axes.** In Python, use `seaborn.FacetGrid` or Matplotlib’s `subplot_mosaic` with `layout="constrained"`. In R, use `ggplot2::facet_grid()` or `facet_wrap()`. Group subplots that share axes within a single data panel. Set export margins to suit the final figure layout.
+- **Dense labels.** Use `adjustText.adjust_text` in Python or `ggrepel::geom_text_repel()` in R. Select labels by scientific criteria, then position them after setting panel dimensions and axis limits. When necessary, use short black leader lines to connect labels to their original points.
+- **Color palettes and statistical plot themes.** Python options include `matplotlib.colormaps`, `seaborn.color_palette`, and the specialized plots in `cnsplots`. R options include `viridisLite`, `RColorBrewer`, and `ggplot2::theme()`. After applying a third-party theme, format text and lines according to Section 0. Disable automatically added statistical tests and unrelated annotations.
 
-## 8. 可直接使用的绘图提示词
+## 8. Ready-to-use plotting prompts
 
-将方括号替换为本次任务的内容。先确定任务，再选择图型。只设计用第 8.1 节，只审阅用第 8.9 节，两者均不改文件。绘制数据面板用第 8.2–8.5 节，组装已有素材用第 8.6 节，参照范例或精修用第 8.7–8.8 节。解释算法内部步骤用第 8.10 节，概括方法贡献用第 8.11 节。
+Replace the bracketed placeholders with details of the current task. Identify the task before choosing the plot type. Use Section 8.1 for design only and Section 8.9 for review only. Both leave files unchanged. Use Sections 8.2–8.5 to draw data panels, Section 8.6 to assemble existing components, and Sections 8.7–8.8 to adapt a reference layout or refine a figure. Use Section 8.10 to explain the internal steps of an algorithm and Section 8.11 to summarize a method’s contribution.
 
-通用样式只规定视觉效果。设计、审阅、组装和精修 Overview 时均沿用第 5.4 节的版式与标注规则。仅交付数据面板时止于面板导出。整图的组装和导出按第 4 节及指定的交付范围执行。独立使用提示词时，可附上以下样式。
-
-```text
-图内文字统一使用 Times New Roman，颜色为纯黑色。坐标轴、刻度及必要参考线用纯黑色。深色图像上的定位框、邻域圆和比例尺线用白色等亮色，黑色标注放在浅底或留白处。用对齐、留白和比例突出主要比较，去掉装饰性横线、竖线、边框、底纹和阴影。图内只保留读数、识别和定位所需的标记，具体统计数值优先放在图注或正文。按最终放置宽度检查字号和细节。
-```
-
-### 8.1 先设计一张论文主图
+The common style instructions cover visual appearance only. Apply the layout and labeling rules in Section 5.4 when designing, reviewing, assembling, or refining a methods overview. If the requested deliverables are data panels alone, stop after exporting them. For a complete figure, follow Section 4 and the requested scope of delivery. When using a prompt on its own, you can append the following style instructions.
 
 ```text
-为[图型]设计一张回答[科学问题]的主图，现有材料为[来源及主要结果]，成稿宽度为[mm]。概括读者第一眼应看清的内容。设计 Figure 1 时按第 5.4 节选择主布局，说明视觉重点和必要的局部组合。多面板结果图列出各面板的读图任务、数据来源、统计单位、必要对照、图型和绘图函数。给出一套 draw.io 布局，写清净尺寸、图例位置和阅读顺序。指出可合并的信息和必须保留的条件。仅在对话中给出设计方案。
+Set all figure text in Times New Roman in pure black. Use pure black for axes, ticks, and necessary reference lines. On dark images, use white or other light colors for region boxes, neighborhood circles, and scale bar lines. Place black labels on a light background or in the margins. Emphasize the main comparison through alignment, spacing, and relative size. Remove decorative horizontal and vertical lines, borders, background shading, and shadows. Keep only the marks needed to read values, identify objects, and locate regions. Prefer the caption or main text for detailed statistics. Check font sizes and fine details at the final width.
 ```
 
-### 8.2 绘制配对结果和不确定性
+### 8.1 Design a main figure for a manuscript
 
 ```text
-用[Python 或 R]读取[数据表]，按[对象 ID]配对[条件一]和[条件二]的[指标及单位]。用配对点图显示每个对象，按[方向]展示差值及[已有区间定义]。保留原始点与离群值，沿用[已有统计结果]。将差值零线画成细黑线。保留有效配对数和缺失处理信息供图注使用。按[宽 × 高 mm]输出可嵌入 draw.io 的面板，源图不预加面板字母。
+Design a main figure using [plot type] to answer [scientific question]. The available material is [sources and main results]. Set the final width to [mm]. Summarize what the reader should see at first glance. For Figure 1, choose the main layout according to Section 5.4 and explain the visual focus and any necessary local groupings. For a multipanel results figure, list each panel’s purpose for the reader, data source, statistical unit, necessary controls, plot type, and plotting function. Propose one draw.io layout with usable dimensions, legend positions, and reading order. Identify information that can be combined and conditions that must remain explicit. Return only the design plan in the chat.
 ```
 
-### 8.3 绘制单细胞嵌入与标记物图
+### 8.2 Plot paired results and uncertainty
 
 ```text
-使用[AnnData 或 Seurat 对象]中已保存的[嵌入名称]，按[细胞 ID]对齐[注释字段]。同一表征的各标注图复用点位、显示范围与纵横比。分组色使用[已有颜色映射]。按[基因或蛋白顺序]绘制点图，明确表达层、阳性阈值、颜色统计量与大小分母。使用 Scanpy 或 Seurat 的原生绘图接口。分别输出面板和可共享的图例。需要整图时再用 draw.io 编排。
+Use [Python or R] to read [data table]. Match [metric and units] for [condition 1] and [condition 2] by [unit ID]. Show each unit in a paired dot plot. Show differences in [direction] with intervals as defined by [existing interval definition]. Retain the original points and outliers and use [existing statistical results]. Draw a thin black reference line at zero difference. Record the number of valid pairs and how missing observations were handled for the caption. Export a panel at [width × height in mm] for embedding in draw.io. Leave panel letters off the source plot.
 ```
 
-### 8.4 绘制带分组注释的组学热图
+### 8.3 Plot a single-cell embedding and markers
 
 ```text
-从[矩阵]和[注释表]绘制[行对象] × [列对象]热图，按[ID]对齐。复用[已有顺序或聚类树]和[变换方式]。在顶部标出[分组]，在侧边标出[重点特征]。按变量类型选择色板，区分零值、缺失值和显示范围外的值。标清色条单位和变换维度。优先使用 ComplexHeatmap 或 PyComplexHeatmap，保留可读的文字与注释，按[尺寸]输出面板。
+Use the saved [embedding name] in [AnnData or Seurat object] and align [annotation fields] by [cell ID]. Reuse point positions, display limits, and aspect ratio across annotations of the same embedding. Apply [existing color mapping] to the groups. Draw a dot plot in [gene or protein order]. Specify the expression layer, positivity threshold, statistic encoded by color, and denominator of the fraction encoded by dot size. Use native Scanpy or Seurat plotting functions. Export panels and shareable legends separately. Assemble them in draw.io only if a complete figure is requested.
 ```
 
-### 8.5 绘制组织全景与局部放大图
+### 8.4 Draw an omics heatmap with group annotations
 
 ```text
-使用[原始图像]、[分割掩膜]和[细胞注释表]。按[图像 ID、标签 ID]匹配细胞，用 cytomapper 或 Squidpy 按分割区域着色。按[原图裁区坐标和单位]提取同一视野，在全景中用亮色细框定位。局部图按[半径和单位]标出邻域，比例尺按[像素标定]分别计算。保留全景和局部的方向、配色与通道显示范围。需要整图时，在 draw.io 中按行排列样本，按列排列通道、细胞类型和局部图。全景与局部图相邻，行首只标样本编号。保持定位标记可编辑。省去统计侧栏，逐样本统计结果按行序留作图注或正文材料。
+Use [matrix] and [annotation table] to plot a heatmap of [row entities] × [column entities], aligned by [ID]. Reuse [existing order or dendrogram] and [transformation method]. Label [groups] across the top and [features of interest] along the side. Select palettes by variable type. Distinguish zeros, missing values, and values outside the display range. Clearly label colorbar units and state the dimension along which the transformation was applied. Prefer ComplexHeatmap or PyComplexHeatmap. Keep text and annotations legible and export the panel at [dimensions].
 ```
 
-### 8.6 用 draw.io 组装已有面板
+### 8.5 Show tissue overviews and magnified views
 
 ```text
-用 draw.io 在[已有文件或新页面]中组装[素材名称与路径]。成稿宽[mm]，间距[mm]，主要比较为[内容]。按[图型]安排已有素材，锁定宽高比，按实际轴框或图像边界对齐。只合并含义、映射与范围一致的图例。按内容命名组件，将必要的标签和定位标记做成原生对象，与对应底图分组。沿用所选图型的编号规则。若需修改嵌入图内的数据或文字，指出对应源图和修改位置。交付[文件名].drawio 和同名 PDF，按成稿尺寸检查可读性。
+Use [original images], [segmentation masks], and [cell annotation table]. Match cells by [image ID, label ID]. Color segmented regions with cytomapper or Squidpy. Extract the same field of view using [crop coordinates and units in the original image] and mark it in the overview with a thin, light-colored box. Outline the neighborhood in the magnified view using [radius and units]. Calculate each scale bar separately using [pixel calibration]. Keep orientation, colors, and channel display ranges consistent between the overview and magnified view. For a complete figure, use draw.io to arrange samples in rows and channels, cell types, and magnified views in columns. Place each overview next to its magnified view. Label each row only with the sample ID at the start. Keep region markers editable. Omit the statistical sidebar and retain sample-level statistics in row order for the caption or main text.
 ```
 
-### 8.7 参照已有论文图调整版式
+### 8.6 Assemble existing panels in draw.io
 
 ```text
-参照[参考图]调整[目标图]。提取主次面积比、间距、对齐方式、文字层级和图例位置，按[目标版宽]重新分配空间。编号和说明文字按目标图的读图任务取舍。保留[本项目数据和结果]的统计定义、类别映射、样本与数值。只重绘指定范围内确需调整的部分，在 draw.io 中完成排版，按相同宽度比较修改前后的读图效果。
+In draw.io, assemble [asset names and paths] in [existing file or new page]. Set the final width to [mm] and spacing to [mm]. The main comparison is [content]. Arrange the existing components according to [figure type]. Lock their aspect ratios and align them by the actual axes frames or image boundaries. Merge legends only if their meanings, mappings, and ranges match. Name components by content. Create necessary labels and region markers as native objects and group them with the corresponding base images. Follow the numbering conventions for the selected figure type. For changes to data or text within embedded graphics, identify the source plot and the location to edit. Deliver [filename].drawio and a PDF with the same base name. Check legibility at the final size.
 ```
 
-### 8.8 精修现有图件
+### 8.7 Adapt a layout from a published figure
 
 ```text
-精修[源图或 .drawio 文件]中的[指定问题或范围]，保留[已确认的元素]。在实际版宽下检查遮挡、错位、过小文字和重复信息。版面与方法示意在 draw.io 中调整，数据面板内部的轴、数据标记和统计标注回到对应的 Python 或 R 源图处理。保持数值、坐标变换、分组与配对不变。按[输出要求]交付成图，并简要指出改动位置。
+Adjust [target figure] using [reference figure] as a layout reference. Identify the area ratio of primary to secondary elements, spacing, alignment, text hierarchy, and legend positions. Reallocate space for [target width]. Choose numbering and explanatory text according to what readers need to see in the target figure. Preserve the statistical definitions, category mappings, samples, and values in [project data and results]. Redraw only the parts within the requested scope that need adjustment. Complete the layout in draw.io and compare readability before and after at the same width.
 ```
 
-### 8.9 只读审阅组图
+### 8.8 Refine an existing figure
 
 ```text
-按[最终版宽]审阅[PDF 或预览图]及[对应结果或图注]。先说明第一眼能看清的内容。按第 5.4 节核对 Figure 1 的布局与信息关系是否相符。检查 Overview 的视觉重点、阅读顺序和必要标注，对比图另查关键差异能否直接看出。结果图逐面板核对样本、统计单位、比例尺、定位、图例和数值。按第 3.3 节检查整图，包括未改动区域和共享图例。指出可删除的元素、可移入图注的说明和可放大的细节。按影响程度列出位置、问题、影响和最小修改建议。仅返回审阅意见。
+Address [specified issues or scope] in [source figure or .drawio file] and preserve [approved elements]. Inspect the figure at its final width for obscured content, misalignment, undersized text, and repeated information. Adjust the layout and methods diagrams in draw.io. Edit axes, data marks, and statistical annotations within data panels in the corresponding Python or R source plots. Preserve the values, coordinate transformations, grouping, and pairing. Deliver the finished figure according to [output requirements] and briefly identify where you made changes.
 ```
 
-### 8.10 绘制可编辑的算法流程详图
+### 8.9 Review an assembled figure without editing it
 
 ```text
-依据[真实方法步骤或代码说明]，用 draw.io 原生对象绘制[输入]到[输出]的算法流程。沿一个主方向排列解释[关键机制]所需的运算和分支，箭头表示数据流或依赖。仅标出读懂计算所需的变量、单位或维度。对齐同类操作，减少交叉连线、嵌套框和重复文字。若有实测示例，嵌入[已有图件]并与概念示意区分。保持文字、节点与连线可编辑，交付 .drawio 和 PDF。
+Review [PDF or preview] and [corresponding results or caption] at [final width]. Describe what is immediately visible. Use Section 5.4 to assess whether the Figure 1 layout reflects the relationships among its elements. Check the visual focus, reading order, and essential labels in the methods overview. For comparisons, also check that readers can see the key differences directly. For results figures, verify the samples, statistical units, scale bars, region markers, legends, and values in each panel. Review the entire figure according to Section 3.3, including unchanged areas and shared legends. Identify elements that can be removed, explanations that can move to the caption, and details that could be enlarged. List findings in order of impact. For each, give the location, problem, consequence, and smallest recommended change. Return only review comments.
 ```
 
-### 8.11 绘制方法总览图（Overview）
+### 8.10 Draw an editable, detailed algorithm workflow
 
 ```text
-按第 5.4 节绘制宽[mm]的 Overview。围绕[核心信息]，根据[研究对象、关键操作与输出之间的关系]选择主布局，复用[已有素材]。比较方法时优先采用平行对比，画一次共同输入，对齐[对照方法与所提方法的差异步骤]及[同一指标的实测结果]。只在需要解释尺度或计算依赖时补充局部结构。图内只留[必要短标签和读数标记]，默认省去面板字母。按成稿宽度遮住图注检查主要信息和阅读顺序。用 draw.io 组装，交付[文件名].drawio 和同名 PDF。
+Use [actual method steps or code description] to draw the algorithm from [input] to [output] with native draw.io objects. Arrange the operations and branches needed to explain [key mechanism] along one main direction. Use arrows for data flow or dependencies. Label only the variables, units, or dimensions needed to understand the computation. Align similar operations and minimize crossing lines, nested boxes, and repeated text. If measured examples are available, embed [existing figures] and distinguish them from conceptual diagrams. Keep text, nodes, and connectors editable. Deliver .drawio and PDF files.
 ```
 
-### 设计与软件参考
+### 8.11 Draw a methods overview
 
-- **Figure 1 的布局选择。** [the Node 布局图解](https://thenode.biologists.com/how-to-graphical-abstract/education/)与 [BioRender 设计课程](https://www.biorender.com/learn/anatomy-of-a-figure-from-biorender-templates-to-graphical-abstracts)示范阅读方向、局部放大与平行比较。可对照[分支汇聚](https://www.biorender.com/template/split-workflow-layout)和[中心辐射](https://www.biorender.com/template/circular-diagram-with-8-sections-layout)查看不同连接关系的画法。
-- **视觉层次与面板定位。** [Caltech 科研绘图讲义](https://writing.caltech.edu/documents/34268/HWC_Handout_Designing_effective_figures_-_2025.pdf)说明位置、面积和尺度对阅读的影响。[Wilke 第 21 章](https://clauswilke.com/dataviz/multi-panel-figures.html)比较按行列标签定位的分面和需要分别引用的独立面板。
+```text
+Follow Section 5.4 to draw a methods overview at a width of [mm]. Focus on [main message]. Choose the main layout based on [relationships among the study objects, key operations, and outputs] and reuse [existing materials]. When comparing methods, favor a parallel layout. Draw the shared input once and align [steps that differ between the reference and proposed methods] and [measured results for the same metric]. Add local detail only where needed to explain scale or computational dependencies. Retain only [essential short labels and marks for reading values] in the figure. Omit panel letters by default. Hide the caption and check the main message and reading order at the final width. Assemble the figure in draw.io and deliver [filename].drawio and a PDF with the same base name.
+```
 
-- [nature-figure](https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-figure/references/multipanel-evidence-architecture.md) 与 [figure-composer](https://github.com/WangHuiNEU/open-science-toolkit/blob/main/skills_assets/figure-composer/SKILL.md) 提供了研究问题、面板分工和参考图拆解的设计思路。
-- [polish-sci-figures](https://github.com/zhoy0409-debug/polish-sci-figures/blob/main/skills/polish-sci-figures/SKILL.md) 与 [cns-plot](https://github.com/stanfish06/skillquarium/blob/master/skills/cns-plot/SKILL.md) 用于成稿尺寸、视觉精修和紧凑统计图的设计。
-- [standardize-sci-images](https://github.com/zhoy0409-debug/polish-sci-figures/blob/main/skills/standardize-sci-images/SKILL.md)、[Journal Figure Studio](https://github.com/panxiande/journal-figure-studio/blob/main/journal-figure-studio/archetypes/image-plate-quant.md) 与 [FigureFlow](https://github.com/maxschelski/figureflow) 提供了通道处理、局部放大及图像与定量结果配对的示例。
+### Design and software references
+
+- **Choosing a layout for Figure 1.** [The Node’s illustrated layout guide](https://thenode.biologists.com/how-to-graphical-abstract/education/) and [BioRender’s design course](https://www.biorender.com/learn/anatomy-of-a-figure-from-biorender-templates-to-graphical-abstracts) illustrate reading direction, magnified views, and parallel comparisons. Compare the [split-workflow](https://www.biorender.com/template/split-workflow-layout) and [radial](https://www.biorender.com/template/circular-diagram-with-8-sections-layout) layouts for ways to depict different connections.
+- **Visual hierarchy and panel identification.** [Caltech’s scientific figure handout](https://writing.caltech.edu/documents/34268/HWC_Handout_Designing_effective_figures_-_2025.pdf) describes how position, area, and scale affect interpretation. [Wilke, Chapter 21](https://clauswilke.com/dataviz/multi-panel-figures.html) compares facets identified by row and column labels with independent panels that need individual references.
+
+- [nature-figure](https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-figure/references/multipanel-evidence-architecture.md) and [figure-composer](https://github.com/WangHuiNEU/open-science-toolkit/blob/main/skills_assets/figure-composer/SKILL.md) offer approaches to defining the research question, assigning each panel a purpose, and analyzing the design of a reference figure.
+- [polish-sci-figures](https://github.com/zhoy0409-debug/polish-sci-figures/blob/main/skills/polish-sci-figures/SKILL.md) and [cns-plot](https://github.com/stanfish06/skillquarium/blob/master/skills/cns-plot/SKILL.md) cover final dimensions, visual refinement, and compact statistical plots.
+- [standardize-sci-images](https://github.com/zhoy0409-debug/polish-sci-figures/blob/main/skills/standardize-sci-images/SKILL.md), [Journal Figure Studio](https://github.com/panxiande/journal-figure-studio/blob/main/journal-figure-studio/archetypes/image-plate-quant.md), and [FigureFlow](https://github.com/maxschelski/figureflow) give examples of channel processing, magnified views, and pairing images with quantitative results.

@@ -17,9 +17,13 @@ __pycache__/
 # Track only the public guides and bundled scripts in resources/.
 /resources/*
 !/resources/coding_guide.md
+!/resources/coding_guide.zh-CN.md
 !/resources/plotting_guide.md
+!/resources/plotting_guide.zh-CN.md
 !/resources/project_structure.md
+!/resources/project_structure.zh-CN.md
 !/resources/phrases_to_avoid.md
+!/resources/phrases_to_avoid.zh-CN.md
 !/resources/script/
 /resources/script/*
 !/resources/script/*.R
